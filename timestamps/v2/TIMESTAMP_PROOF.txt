@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 12:53:10 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: bf5ae4f9b34c1f83b0732f3446a031a2c24d23ef986722ac324a05b0d3407a95
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 12:53:04 UTC (signed by DigiCert, serial 0x90DD59B493930EC0D443BB56641E8D95; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 12:53 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980929 at 2026-12-20 13:23:47 UTC (block hash 000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -51,8 +51,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 bf5ae4f9b34c1f83b0732f3446a031a2c24d23ef986722ac324a05b0d3407a95) at 2026-12-20 12:53:04 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): mixed_hodge_zilber_pink_conjecture_v2.pdf.tsr certifies mixed_hodge_zilber_pink_conjecture_v2.pdf (SHA-256 2aa8503f2ae8b4dfef7387fbd2f44d237eb7bece30aa6c4ffb15ac61d80bb2a7) at 2026-12-20 12:53:04 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 bf5ae4f9b34c1f83b0732f3446a031a2c24d23ef986722ac324a05b0d3407a95) — Pending Bitcoin confirmation — submitted 2026-12-20 12:53 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): mixed_hodge_zilber_pink_conjecture_v2.pdf.ots certifies mixed_hodge_zilber_pink_conjecture_v2.pdf (SHA-256 2aa8503f2ae8b4dfef7387fbd2f44d237eb7bece30aa6c4ffb15ac61d80bb2a7) — Pending Bitcoin confirmation — submitted 2026-12-20 12:53 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 bf5ae4f9b34c1f83b0732f3446a031a2c24d23ef986722ac324a05b0d3407a95) — Confirmed in Bitcoin block #980929 at 2026-12-20 13:23:47 UTC (block 000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818).
+- OpenTimestamps (.ots): mixed_hodge_zilber_pink_conjecture_v2.pdf.ots certifies mixed_hodge_zilber_pink_conjecture_v2.pdf (SHA-256 2aa8503f2ae8b4dfef7387fbd2f44d237eb7bece30aa6c4ffb15ac61d80bb2a7) — Confirmed in Bitcoin block #980929 at 2026-12-20 13:23:47 UTC (block 000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
