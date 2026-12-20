@@ -1,0 +1,59 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import MixedHodgeZP
+
+#check @MixedHodgeZP.sec_1_2_tannakian_criterion
+#print axioms MixedHodgeZP.sec_1_2_tannakian_criterion
+#check @MixedHodgeZP.sec_1_2_rank2_counterexample
+#print axioms MixedHodgeZP.sec_1_2_rank2_counterexample
+#check @MixedHodgeZP.lemma_2_1_increment
+#print axioms MixedHodgeZP.lemma_2_1_increment
+#check @MixedHodgeZP.theorem_2_2_pg_descent
+#print axioms MixedHodgeZP.theorem_2_2_pg_descent
+#check @MixedHodgeZP.theorem_2_2_pg_computable_listing
+#print axioms MixedHodgeZP.theorem_2_2_pg_computable_listing
+#check @MixedHodgeZP.theorem_2_2_pg_recursive_degree_bound
+#print axioms MixedHodgeZP.theorem_2_2_pg_recursive_degree_bound
+#check @MixedHodgeZP.lemma_3_1_spread
+#print axioms MixedHodgeZP.lemma_3_1_spread
+#check @MixedHodgeZP.proposition_3_2_anchor
+#print axioms MixedHodgeZP.proposition_3_2_anchor
+#check @MixedHodgeZP.lemma_4_1_generators
+#print axioms MixedHodgeZP.lemma_4_1_generators
+#check @MixedHodgeZP.proposition_4_2_realize
+#print axioms MixedHodgeZP.proposition_4_2_realize
+#check @MixedHodgeZP.lemma_5_1_constant_finiteness
+#print axioms MixedHodgeZP.lemma_5_1_constant_finiteness
+#check @MixedHodgeZP.theorem_5_2_all_finiteness_and_degree_bound
+#print axioms MixedHodgeZP.theorem_5_2_all_finiteness_and_degree_bound
+#check @MixedHodgeZP.lemma_6_1_period_optimum
+#print axioms MixedHodgeZP.lemma_6_1_period_optimum
+#check @MixedHodgeZP.lemma_6_2_local_codimension
+#print axioms MixedHodgeZP.lemma_6_2_local_codimension
+#check @MixedHodgeZP.theorem_6_3_finite_max_numerically_atypical
+#print axioms MixedHodgeZP.theorem_6_3_finite_max_numerically_atypical
+#check @MixedHodgeZP.theorem_6_3_finite_max_special_in_closed
+#print axioms MixedHodgeZP.theorem_6_3_finite_max_special_in_closed
+#check @MixedHodgeZP.theorem_6_3_atypical_locus_finite_union
+#print axioms MixedHodgeZP.theorem_6_3_atypical_locus_finite_union
+#check @MixedHodgeZP.theorem_7_1_blowup_counterexample
+#print axioms MixedHodgeZP.theorem_7_1_blowup_counterexample
+#check @MixedHodgeZP.theorem_7_2_typical_density_equiv
+#print axioms MixedHodgeZP.theorem_7_2_typical_density_equiv
+#check @MixedHodgeZP.theorem_7_2_local_sufficiency_no_arith
+#print axioms MixedHodgeZP.theorem_7_2_local_sufficiency_no_arith
+#check @MixedHodgeZP.theorem_7_2_pure_analytic_density
+#print axioms MixedHodgeZP.theorem_7_2_pure_analytic_density
+#check @MixedHodgeZP.corollary_7_3_equidimensional
+#print axioms MixedHodgeZP.corollary_7_3_equidimensional
+#check @MixedHodgeZP.corollary_7_3_image_intersection_component
+#print axioms MixedHodgeZP.corollary_7_3_image_intersection_component
+#check @MixedHodgeZP.theorem_8_1_ceresa_independence
+#print axioms MixedHodgeZP.theorem_8_1_ceresa_independence
+#check @MixedHodgeZP.theorem_8_1_abelian_threefold_griffiths
+#print axioms MixedHodgeZP.theorem_8_1_abelian_threefold_griffiths
+#check @MixedHodgeZP.theorem_8_1_elliptic_sym5_griffiths
+#print axioms MixedHodgeZP.theorem_8_1_elliptic_sym5_griffiths
+#check @MixedHodgeZP.lemma_8_2_cycle_level
+#print axioms MixedHodgeZP.lemma_8_2_cycle_level
