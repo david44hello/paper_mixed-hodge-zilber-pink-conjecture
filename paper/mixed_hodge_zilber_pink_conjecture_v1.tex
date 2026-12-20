@@ -1,0 +1,2064 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,mathrsfs,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Mixed Hodge Zilber-Pink Conjecture Proven, Disproving a Published Density Test},
+  pdfauthor={Dave Goel}
+}
+
+\setlength{\emergencystretch}{1.6em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[The Mixed Hodge Zilber--Pink Conjecture Proven]{The Mixed Hodge Zilber--Pink Conjecture Proven, Disproving a Published Density Test}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14C30, 14D07; Secondary 14C25, 32G20}
+\keywords{Zilber--Pink conjecture, mixed Hodge locus, variations of mixed Hodge structure, Mumford--Tate group, typical intersections, Ceresa cycle, Griffiths group}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25445789}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every admissible graded-polarizable integral variation of mixed Hodge structure on a smooth complex quasi-projective variety, we prove that the atypical Hodge locus is a finite union of special subvarieties, imposing no restriction on geometric origin or period dimension. The proof builds on recent finite-precision comparison theorems and the arithmetic realization of moving adjoint systems. Given a valid finite comparison record for a path-geometric system, we compute all optima for flag-orbit dimension minus base dimension on algebraic inputs and bound their total degree recursively for arbitrary complex inputs. We also construct a counterexample to the implication from nonempty typical locus to density under the published period-dimension test, even in weight one for an abelian scheme on a smooth projective surface, and prove a necessary and sufficient criterion for density using codimension on the base. Finally, in every genus at least three and every power of curve moduli, outside a proper closed subset the Ceresa cycles transported by arbitrary isogenies to a common abelian variety are rationally independent modulo algebraic equivalence. Over every algebraically closed field of characteristic zero, the Griffiths group of one-cycles on every abelian threefold and the symmetric fifth summand of the Griffiths group of codimension-three cycles on the fifth power of every elliptic curve have infinite rank.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 09:38 UTC} --- v1 (Zenodo / DataCite DOI \& GitHub): Registered \href{https://doi.org/10.5281/zenodo.25445789}{doi:10.5281/zenodo.25445789} (latest version at \href{https://doi.org/10.5281/zenodo.25445788}{doi:10.5281/zenodo.25445788}); full PDF and \LaTeX{} source at \url{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction}
+An extra Hodge tensor constrains the period map. There are
+two ways to compare the resulting number of constraints with
+the codimension of their solution set. One measures codimension
+in the base, the other in its period image. The distinction
+matters when the fibers jump. Our results are as follows.
+\begin{enumerate}
+\item The finiteness assertion of \cite[Conjecture 4.17(a)]{Khe}
+holds for the Tannakian group in the full mixed setting, with finitely many maximal
+atypical special subvarieties, including those of zero period
+dimension. We prove a uniform degree bound for optima and in
+the arithmetic setting give an algorithm listing all optima
+for the base defect (Theorems~\ref{thm:pg}, \ref{thm:all}
+and~\ref{thm:finite}).
+\item For the literal tests in \cite[Definition 2.2]{BKU} and
+\cite[Definition 4.16]{Khe}, nonemptiness does not imply density.
+We give a counterexample, a necessary and sufficient condition
+for density, and conditions ensuring the intended implication
+(Theorems~\ref{thm:blowup} and~\ref{thm:typical}).
+\item In every genus at least three, for every number of
+curves, a single proper algebraic exceptional set suffices for
+independence of the transported Ceresa cycles. The threefold
+and elliptic applications include varieties over the algebraic
+numbers and those with complex multiplication
+(Theorem~\ref{thm:cycles}).
+\end{enumerate}
+
+\subsection{Conventions}
+Let $S$ be a smooth irreducible complex quasi-projective variety
+and $V$ an admissible graded-polarizable integral variation of
+mixed Hodge structure, with rational coefficients understood
+after tensoring with $\mathbb Q$. We disregard torsion. For
+an irreducible locally closed $Z$ let $M_Z$ denote its generic
+Tannakian Mumford--Tate group, evaluated on the smooth locus
+with local flat markings. For vector detection and the Hodge
+locus we allow Tate twists as explained in
+Section~\ref{subsec:tate}. Put
+\[
+ d(Z)=\dim M_Z(\mathbb C)F_z,\quad r(Z)=\dim\Phi(Z),\qquad
+ e(Z)=d(Z)-\dim Z,\quad \delta(Z)=d(Z)-r(Z)
+\]
+where $F_z$ is the flag at a very general point, and $\Phi$
+the period map. The image dimension is its generic rank on
+the smooth locus of $Z$. A nonempty irreducible relatively
+closed subset of a locally closed input $X$ is an optimum for
+a defect if every strict irreducible relatively closed enlargement
+in $X$ has strictly greater defect.
+
+A strict special subvariety is a proper irreducible closed $Z$
+maximal for its generic group in compatible markings.
+Equivalently every strict irreducible enlargement increases
+the generic Hodge datum, including the enlargement to $S$.
+The full Hodge locus is the union of these subvarieties
+\cite[Definition 4.8 and Corollary 4.10]{Khe}.
+Such $Z$ is atypical if $\delta(Z)<\delta(S)$ or if its
+period image is contained in the singular locus of the period
+image of $S$. It is typical otherwise. We specify the image
+convention in Section~\ref{sec:period}. The two loci are unions
+over the corresponding special subvarieties. In particular,
+typicality here places no separate condition on whether the
+image is an irreducible component of an intersection.
+
+\subsection{Which tensors detect the group?}\label{subsec:tate}
+We use the Tannakian Mumford--Tate group, equivalently the
+smallest rational group containing the canonical bigrading.
+For detection by vectors we include the Tate line, as in
+\cite[Lemma 6.1]{OAI}. Thus one can use the displayed definitions
+in \cite[Sections 2 and 4]{Khe} on $V\oplus\mathbb Q(1)$.
+This convention matters for mixed structures.
+
+Adjoining this line changes neither $d$ nor strict inclusions
+of the Tannakian groups in compatible markings. The projection is
+surjective with Lie kernel of type $(0,0)$. If a nonzero weight
+occurs, the determinant of that graded piece is a nonzero
+power of the Tate object. Thus the kernel is finite on every
+stratum, and we can compare dimensions of connected groups.
+If only weight zero occurs, the extra factor is an independent
+scalar torus by the weight homomorphism. The period flag on the
+added summand is constant.
+
+Here is the precise issue with the untwisted pointwise stabilizer
+in \cite[Definitions 2.19--2.20, Proposition 2.21 and Lemma 2.23]{Khe}.
+For a fiber write $M$ for the Tannakian group and $P$ for
+the pointwise stabilizer in $\operatorname{GL}(V)$ of all
+rational Hodge vectors in tensor products of $V$ and $V^\vee$
+alone. Then
+\[
+       P=M\quad\Longleftrightarrow\quad
+       P \text{ preserves the weight filtration of } V.
+\]
+We supply the argument to clarify the scope of the convention.
+Certainly $M\subset P$ and $M$ preserves the filtration.
+Suppose $P$ does so. If there are nonzero weights, some initial
+step $W_i$ has nonzero total weight. Its determinant gives a
+rational character of $P$ restricting to a nonzero Tate power
+on $M$. Both signs of this character are available on lines
+in tensor constructions restricted to $P$. Indeed $P$ is the
+stabilizer of a finite tuple of vectors by Noetherianity.
+Thus $\operatorname{GL}(V)/P$ is a locally closed orbit in
+an affine space. For any rational $P$-line $A$, the associated
+line bundle on this orbit with fiber $A^\vee$ at the identity
+coset has a global section nonzero there, by quasi-affineness.
+Its translates span a finite-dimensional rational module:
+pull sections back to equivariant regular functions on
+$\operatorname{GL}(V)$ and use the comultiplication of the
+coordinate ring. Dualizing evaluation embeds $A$ in a
+rational $\operatorname{GL}(V)$-module, hence in a finite sum
+of tensor constructions by complete reducibility.
+Now take a rational Chevalley line defining $M$ in such a sum.
+It is a rank-one Hodge structure, hence Tate. If its weight
+is nonzero, tensor a positive power with a suitable power of
+one of the two $P$-lines to make its weight zero. A generator
+of the resulting line is fixed by $P$ by definition. This
+forces preservation of the original Chevalley line and gives
+$P\subset M$. For weight zero the generator already suffices.
+This also handles $V$ pure of weight zero.
+
+For example let $a,b$ be an integral basis with weights $-2,2$,
+$W_{-2}=\mathbb Q a=W_1$, and
+$F^1=F^0=\mathbb C(b+\alpha a)$, $F^{-1}=V_{\mathbb C}$,
+where $\alpha$ is real irrational. Take the evident zero
+and full steps elsewhere. This graded-polarizable structure is
+split over $\mathbb R$. Its determinant is trivial, and $M$
+is the upper triangular Borel of $\operatorname{SL}_2$.
+Indeed its rational Lie algebra after scalar extension contains
+the diagonal generator conjugated by the upper unipotent of
+parameter $\alpha$. Irrationality forces it to contain both
+the diagonal and the upper root direction, and preservation
+of the line and determinant gives the reverse inclusion.
+In every tensor representation a Borel-fixed vector is
+$\operatorname{SL}_2$-fixed by highest weights. Thus
+$P=\operatorname{SL}_2$, using also the determinant vector.
+This group moves $W_{-2}$, so it cannot serve as the group
+preserving the given mixed period datum. In particular an
+identification with the untwisted stabilizer without any
+qualification would be false. This issue does not occur in
+the weight-one example of Section~\ref{sec:blowup}.
+
+\subsection{Comparison inputs and scope}
+We use the preprints \cite{OAI,ADC,MAP,AG} as cited results.
+In particular the general finiteness assertion relies on the
+finite-precision comparison of \cite[Theorem 7.6]{OAI} and
+on the finite-orbit and descent inputs of \cite[Sections 4--7]{AG}
+under the comparison hypotheses in that paper. Section~\ref{sec:lift}
+specifies them separately. The cycle applications require only
+the path-geometric case of finiteness. The counterexample and
+the local sufficiency argument for density of the full Hodge
+locus are independent of these comparison inputs.
+
+Gray \cite[Definition 1.1 and Theorems A--B]{Gray} establishes
+finiteness, including the singular case, and recursive degree bounds under
+a restriction hypothesis on the variation. See also \cite{Goel26}
+for pure geometric systems and \cite{AG} for pure variations
+with the indicated hypotheses. Section~\ref{sec:arithpg} includes
+the mixed arithmetic argument to give the effective list and
+to separate the inputs needed later. Our passage to unrestricted
+mixed variations has three steps. First we recover arbitrary
+pure coefficients from the adjoint using matched representations
+in two independent variables. Next the relative cohomology of
+curves with two marked points realizes successive extensions
+up to constant factors. Finally we remove those factors by
+an argument on powers. This last step allows constants having
+no specified arithmetic model. The density assertion of
+\cite[Theorem B(4)]{Gray} is discussed separately in
+Section~\ref{sec:blowup}.
+
+\section{Optimal subvarieties for arithmetic mixed periods}
+\label{sec:arithpg}
+
+For an irreducible locally closed $Z$ write $M_Z$ for its generic
+Mumford--Tate group in a local flat marking. Use the joint group
+for a list of variations. We recall two properties of the complex
+flag-orbit dimension $d(Z)$, following \cite[Lemmas 6.1--6.2]{OAI}.
+A separate Tate line may always be included, since its flag is
+fixed and projection on the original group is surjective.
+
+\begin{lemma}\label{lem:increment}
+For admissible graded-polarizable variations $V,U$, the quantities
+\[
+ d_V(Z), \qquad d_{V\oplus U}(Z)-d_V(Z)
+\]
+are nonnegative, invariant under dominant pullback, and nonincreasing
+under restriction to irreducible subvarieties. The orbit of the flag under the generic group has the same
+dimension at every point of the marked smooth branch. If $V$ is a Hodge subquotient of a tensor
+construction on $U$, allowing duals and twists, every optimum
+for $e_V=d_V-\dim$ is optimal for $e_U$ on the same input.
+\end{lemma}
+\begin{proof}
+In flat coordinates the rational Hodge vectors are tested by
+$W_0\cap F^0$. Outside countably many proper analytic sets these
+are just the vectors Hodge throughout the branch. A finite list of
+tensor constructions suffices to detect the group by pointwise
+stabilizers \cite[Lemma 6.1]{OAI}. This gives invariance under
+dominance and inclusions of groups under specialization. On a
+resolution one can lift a subvariety of the singular locus
+dominantly, so these comparisons apply there too.
+
+The Deligne cocharacter takes values in the point group and hence
+in the generic group. It varies continuously in a fixed conjugacy
+class there, by \cite[Lemma 6.2]{OAI}. In particular $d$ is the
+codimension of $F^0$ on the generic Lie algebra at any such flag.
+The projection from the joint group onto that for $V$ is surjective
+by Tannakian duality. The increment is the codimension of $F^0$
+on its Lie kernel by strictness. The filtration dimensions on this
+kernel are constant by conjugacy and normality. Upon specialization
+the new kernel is a subspace with induced filtration. This proves
+both monotonicities, using the entire Lie algebra for the first.
+In the subquotient case $d_{V\oplus U}=d_U$ with Tate adjoined.
+The increment inequality therefore preserves strict increase of
+$e_V$ on enlargement.
+\end{proof}
+
+Put $k=\overline{\mathbb Q}\subset\mathbb C$. Use the
+path-geometric triples of \cite[Definitions 6.4--6.7]{OAI}
+on a smooth connected quasi-projective $B/k$. In particular
+these have compatible Betti, filtered de Rham and dyadic
+realizations. On a dense open after finite \'{e}tale cover the
+presentation is by subquotients of sums of twisted top cohomologies
+of smooth affine families with the prescribed anchor coefficients
+and good compactifications. We use the finite-precision comparison
+theorem \cite[Theorem 7.6]{OAI} in its two stated settings, the
+ordinary ultrapower $\mathrm U$ and the proof-search setting
+$\mathrm R$. The second is used for computability.
+
+\begin{theorem}\label{thm:pg}
+For a finite list of such triples every locally closed
+$X\subset B_{\mathbb C}$ has finitely many $e$-optima. If $X$ is
+defined over $k$, they are defined over $k$. Given the valid finite
+record on level of \cite[\S\S6.2--6.3, 7.3]{OAI}, the level map,
+a locally closed projective embedding over $k$ and equations and
+inequations over $k$ for $X$, one can list all the optima by the
+Chow forms of their projective closures and compute their defects.
+For the fixed embedded system a recursive function of the total
+degree of $X$ bounds the sum of the degrees of its optima, even
+for complex coefficients. Degrees use projective closures and
+sum over all irreducible components.
+\end{theorem}
+
+Validity includes the comparison data by cycles and forms,
+the anchor data, algebraic and semialgebraic charts with the
+prescribed markings and margins, and field-degree bounds for
+the arithmetic compatibilities and lattice stability. This is
+a promise on the input. For existence without an algorithm the
+record may be fixed once as in \cite[\S6.3]{OAI}.
+
+Write $\mathcal O(X)$ for the list in the theorem. Taking closure
+in the ambient base identifies $\mathcal O(X)$ with the optima
+of the closure meeting $X$, since all enlargements of such a
+closure meet $X$ in dense opens. Under a finite \'{e}tale surjection
+any component over an optimum dominating it is optimal on the
+inverse image of the input. A strict enlargement projects to a
+strict enlargement of the same dimension with unchanged $d$.
+Thus for descent and the individual bounds we work on level
+modulo four, with Tate included, component by component.
+
+\subsection{Descent of complex optima}
+
+We give the mixed version of the descent argument in
+\cite[\S8]{AG}. The rank argument is due to Long and Le Blanc
+\cite[Lemma 2.1 and Proposition 3.1]{LL}. We explain its application
+to general anchor coefficients. In an algebraic chart over $k$ with
+a sector marking let $c$ denote comparison from Betti to de Rham
+coordinates. Write $\sigma$ for the variable block frames, include
+inverses and set
+\[
+ p=(x,c(x)),\qquad \Psi(y,\sigma)=c(y)^{-1}\sigma,\qquad
+ \Omega=\Psi^{-1}d\Psi=\sigma^{-1}\nabla\sigma .
+\]
+The last form is algebraic over $k$. Let $N,L$ be the respective
+$k$-Zariski loci of $p,x$. Both points are smooth on their loci.
+We claim
+\begin{equation}\label{eq:arithrank}
+ \operatorname{Lie}(M_L)_{\mathbb C}\ \subseteq\
+ E:=\Omega_p(T_pN).
+\end{equation}
+
+Recall the conventions of \cite[\S\S7.1--7.6]{OAI}. At positive
+infinite scale $u$ a low list of polynomials has length, degrees,
+logarithmic heights and common coefficient field degree bounded by
+$u^{o(1)}$, meaning by each standard positive power of $u$. At
+standard exponent $g\ge0$ moderate scalars have positive log
+modulus at most $u^{g+o(1)}$, including zero by convention.
+Residues discard the negligible scalars, zero and those with
+nonmoderate inverse. A tuple has gap if every low polynomial
+negligible there vanishes there. Its low locus is then the residue
+low locus, and it is smooth there by low genericity.
+
+In $\mathrm U$ take the constant tuple $p$ at $g=0$.
+By \cite[Theorem 7.6(ii), (7.3)]{OAI} there is a representative
+$q$ of its residue with gap on the graph. On the residue low
+locus of $p$ the image under $\Omega_q$ of the tangent space
+equals the complex Lie algebra of the generic group on the base
+residue low locus. The two loci lie in the enlargements of $N,L$
+respectively by their fixed equations. On $N$ the differential
+of $\Psi$ has locally constant rank near $p$ by algebraicity
+of $\Omega$ and $k$-genericity. Along the local fiber $\Psi=1$
+its image is consequently the same space $E$. The point $q$
+belongs to the enlargement of this local fiber. Reading the
+Lie inclusion and smoothness componentwise in shrinking ordinary
+neighborhoods gives irreducible $k$-subvarieties $L_i\subset L$
+with marked smooth points $x_i\to x$ and
+$\operatorname{Lie}(M_{L_i})_{\mathbb C}\subset E$.
+This step only uses internal inclusions after applying the gap
+property.
+
+Let $U$ be the joint rational Betti space. The rational part
+$R=E\cap\operatorname{End}_{\mathbb Q}(U)$ is closed under
+brackets. For $v\in R$ solve $\Omega(X)=v$ on $N$ over $k(N)$
+by equality of ranks after embedding at $p$. The resulting
+rational vector field is regular at $p$. Apply the Maurer--Cartan
+identity to two such fields. Each connected $M_{L_i}$ normalizes
+$R$ since its Lie algebra is contained in $R$. The connected
+rational group $H$ generated by these groups has complex Lie
+algebra contained in $E$. Indeed a finite product of maximal
+closure dimension, allowing repetitions, has closure $H$ by
+irreducibility and stability under multiplication by each factor.
+Right-translated derivatives of its product map belong to
+$R_{\mathbb C}$, so generic smoothness gives the inclusion.
+
+Realize $H$ as the stabilizer of a rational line in a sum of
+tensor powers by the polynomial construction of
+\cite[Lemma 6.1]{OAI}. At very general points of the marked
+branches of $L_i$ this line is a Hodge substructure, necessarily
+of type $(j,j)$. Its least containing weight step $W_{2j}$ is
+fixed by flatness. Twist the entire tensor system by $j$ and
+take a nonzero integral vector $v$ on the line. The closed
+analytic condition $v\in W_0\cap F^0$ holds on those branches.
+Thus there are $k$-points tending to $x$ at which the same flat
+determination of $v$ is Hodge, by \'{e}tale coordinates near $x_i$.
+It is Hodge at $x$ as well.
+
+On the smooth locus of $L$ consider the sheet through $(x,v)$
+of the \'{e}tal\'e space of the lattice. By
+\cite[Theorem 1 and Corollary 2]{BPS}, using a smooth projective
+compactification and Chow's theorem, each component of the Hodge
+locus has finite projection with closed algebraic image. If the
+germ on this sheet were proper, its finitely many irreducible
+branches through $(x,v)$ would lie on components of dimension
+less than $\dim L$ by local equidimensionality of each irreducible
+component. Their images would cover the above $k$-points sufficiently
+near $x$. On an affine $k$-open of $L$ about $x$ choose a nonzero
+complex regular function vanishing on these images. Expand it
+in $k$-linearly independent complex coefficients times regular
+functions over $k$. Each of the latter vanishes at those $k$-points
+and hence at $x$, contradicting genericity. Thus $v$ is Hodge on
+an open patch, so $M_L\subset H$. This proves \eqref{eq:arithrank}.
+
+Let $Z$ be irreducible and relatively closed in a $k$-input $X$.
+Choose $x$ very general on a marked smooth piece of $Z$, so
+$L$ gives its $k$-closure in $X$ and $N$ contains the graph germ
+along $Z$. Indeed one can avoid the zeros of all the countably
+many tests over $k$ which do not vanish identically on the piece.
+Write
+\[
+ F=c^{-1}F_{\mathrm{dR}},\qquad
+ \pi(y,\sigma)=(y,\sigma^{-1}F_{\mathrm{dR}}(y)).
+\]
+The flags induced by cocharacters of $M_Z$ with the prescribed
+indices and orbit dimension $d(Z)$ form a finite union of orbits
+by \cite[Lemma 6.2]{OAI}. Its closure is defined over $k$ by
+eliminating splitting bases, testing cocharacter membership by
+Laurent coefficients and orbit dimension by Lie rank. It contains
+$F(x)$, so $\dim\overline{\pi(N)}\le\dim L+d(Z)$. For
+$(\xi,\eta)=d\pi_p(w)$ one has
+\begin{equation}\label{eq:arithdiff}
+ dF_x(\xi)-\eta=\Omega_p(w)\cdot F(x).
+\end{equation}
+On the image of $T_pN$ the left side has rank at least $d(L)$
+by \eqref{eq:arithrank} and Lemma~\ref{lem:increment}, with
+kernel dimension at least $\dim Z$ by the graph tangents. Hence
+$d(L)+\dim Z\le\dim L+d(Z)$. This gives $e(L)\le e(Z)$ and
+proves descent for optima.
+
+
+\subsection{Computing the list}
+
+We use the proof of \cite[Proposition 8.1]{OAI} with $d$ in
+place of special dimension. Its identification of the two dimensions
+for Shimura varieties is unnecessary here. The preceding descent
+replaces the use of arithmetic special closures. We spell out how
+the uniformity in $\mathrm R$ enters.
+
+Fix a standard valid record and standard algebraic $X$. In the
+countably saturated models of the fixed finite theory in
+\cite[\S7.2]{OAI}, quantify over internal realizations satisfying
+\S7.3 there and over optima defined over the internal algebraic
+numbers, testing optimality against all internal complex enlargements.
+No descent assertion in these models is required.
+For such a $Z$, put $s=\dim Z$ and let $B_0$ be the maximum of
+two, its degree, the absolute degree of its normalized Chow field
+and the ceiling of its logarithmic Chow height. On an \'{e}tale
+coordinate patch choose a smooth algebraic point $b$ of $Z$ with
+degree and logarithmic height bounded by $B_0^{O(1)}$ as in
+\cite[\S8.1]{OAI}. Mark at $b$ and let $H\ge2$ be the least
+integer bounding the absolute entries of integral bases over
+$\mathbb Q$ of the generic Hodge spaces in the detecting list
+of \cite[Lemma 6.1]{OAI}. Suppose $u=\max(B_0,H)$ is infinite.
+The basis entries have logarithmic heights at most $\log u$.
+
+At sufficiently large standard $g$, the sampling argument of
+\cite[Lemmas 8.2--8.3]{OAI} supplies a graph point $p$ on a
+parametrized open piece of $Z$. Its base has gap and every low
+base polynomial vanishing there vanishes on the piece. The point
+and the $s$ graph derivatives are moderate with independent base
+projections modulo negligible errors. Every low frame polynomial
+negligible at $p$ has negligible derivatives on these vectors.
+The hypotheses used for sampling are the algebraic patch bounds,
+the marked sectors and the comparison bounds from
+\cite[(6.1), Lemma 10.3]{OAI}. In particular all apply to the
+fixed mixed presentation. The base avoidance uses projection of
+the proper zero sets to the independent coordinates, a grid larger
+in each direction than their total degree and the product formula
+at a lift. The derivative test uses the resulting holomorphic
+bounds and the count of polynomial tests.
+
+Write $T,Y$ for the frame and base residue low loci, taking
+relative closure in $X$ for the base. We have $Z\subset Y$ by
+base avoidance. The orbit-closure equations used for $\pi$ above
+are low, since $M_Z$ is cut out by the chosen bases and elimination
+uses boundedly many variables. They vanish at $p$, hence at the
+gap representative $q$ on the graph given by
+\cite[Theorem 7.6(ii)]{OAI}, and therefore on $T$ after pullback.
+Thus $\dim\overline{\pi(T)}\le\dim Y+d(Z)$. At $q$ impose the
+tangent equations of $T$ and $\Omega_q(w)=0$. The sampled
+derivatives solve these linear equations up to negligible errors
+by the derivative test, horizontality and equality of residues.
+Indeed one takes low local equations cutting out $T$ smoothly
+at $q$ and clears the connection denominators, retaining inverses
+in the chart. A maximal nonzero minor has moderate inverse by
+gap. Correct the vectors by negligible amounts on its columns
+to obtain exact solutions, still independent on the base. Now
+\cite[Theorem 7.6(ii), (7.3)]{OAI} and \eqref{eq:arithdiff}
+at $q$ give
+\[
+ d(Y)+s\ \le\ \operatorname{rank}(d\pi_q|_{T_qT})
+   \ \le\ \dim\overline{\pi(T)}\ \le\ \dim Y+d(Z).
+\]
+Consequently $Y=Z$ by optimality, so low equations give
+$B_0\le u^{o(1)}$ by \cite[Lemma 7.2]{OAI}.
+Part (i) of the comparison theorem on this low $Z$ at the
+original marking gives $H\le u^{o(1)}$ after clearing a standard
+number of denominators, a contradiction.
+
+Thus $B_0$ is standard for every witness in every such model.
+The test $B_0\le n$ is increasing and has a fixed formula,
+with the record, realization, input and optimum as variables.
+The proof enumeration of \cite[Lemma 7.1]{OAI} computes a bound
+on valid inputs. Here the theory is fixed as in that reference
+for all inputs, including all finite powers. If the enumeration
+found no bound, compactness and saturation would give one witness
+violating all standard bounds. For actual inputs descent now
+allows the finite enumeration of \cite[Lemma 4.1]{OAI} by
+isolating roots of bounded integral polynomials for the normalized
+Chow coordinates. Even spurious arrays can be used. Recover the
+points where the form vanishes for every tuple of hyperplanes
+through the point, intersect with $X$, take irreducible components
+and remove duplicates. This recovers every optimum.
+
+To compute $d(A)$ for each candidate $A$ use
+\cite[Lemma 17.2 and \S\S17.2--17.3]{OAI}. These steps concern
+the recorded triple alone. At a smooth algebraic point the
+lemma computes a bound for rational generic Hodge bases and
+a separation from zero for nonzero values of any given polynomial
+over $k$ on the comparison matrix. For the latter test the
+gap lift at $g=0$ fixes the algebraic base and therefore fixes
+the frame on the continued graph. The recorded anchor vectors
+and their spanning monodromy translates determine the anchor
+comparison by transport. Integrating the recorded forms against
+the cycles, passing through the subquotient maps and continuing
+in the connection gives certified approximations in the required
+marking, even outside the presentation open. Thus the separation
+test decides vanishing.
+
+For each bounded candidate vector in $W_0$ impose membership
+of its comparison image in $F^0$ in the algebraic frame bundle.
+In a smooth affine chart with \'{e}tale coordinates on $A$, close
+the ideal of these equations under the horizontal coordinate
+derivations. The first equality of successive ideals is decidable
+and implies stability by the product rule. Noetherianity gives
+termination. Testing the resulting generators at the marked frame
+is equivalent by analyticity to the Hodge condition on the germ.
+Hence the surviving vectors span the generic spaces. Compute
+their common stabilizer and the rank of its Lie action on the
+flag at that same point by the polynomial tests. The orbit
+dimension there is $d(A)$, even at a point with extra tensors.
+
+Discard a candidate when a strict candidate enlargement has no
+larger defect. Any witness to failure of optimality enlarges to
+an optimum by maximizing dimension subject to the same upper
+bound on defect. Thus this finite test suffices. If a level map
+was used, take images by elimination, remove duplicates and
+repeat the inclusion test, preserving the defects by dominance
+and finiteness. The lifting observation ensures completeness.
+Chow equations for the outputs follow by eliminating the projective
+point in the incidence with hyperplanes and taking the reduced
+equation.
+
+\subsection{A common section for complex inputs}\label{subsec:arithpower}
+
+We use the fiber powers of \cite[Lemma 3.2]{OAI} with the
+increment in Lemma~\ref{lem:increment}, as in \cite[\S8]{AG}.
+Suppose $B\subset\mathbb P^n$ and the input has total degree
+at most $D\ge1$. Put $h=\binom{n+D}{D}$, $t=h^2$ and take
+the family $\mathcal X\subset\mathbb A^t\times B$ defined by
+$h$ universal forms of degree $D$. This includes every relative
+closure in question. Indeed a point off an irreducible projective
+component is separated from it by a form of degree at most that
+component's degree, by projection to a hypersurface
+\cite[\S3.3]{OAI}. Multiply these forms across components, pad
+to degree $D$ with a linear form nonzero at the point and take
+a basis of the vanishing space, padded by zeros.
+
+Let $R_i$ denote the $i$-fold fiber power over $R_0=\mathbb A^t$,
+with reduced structure. Use the constant unit on $R_0$ and the
+joint list from the $B$ factors on the ambient products. For
+$m=t+1$ compute $\mathcal O(R_m)$ by the preceding algorithm.
+The record on the smooth ambient product uses products of level
+covers, compactifications and sector charts, pulling back each
+generator, its marked data and its diagrams under projection.
+The same arithmetic fields work for repeated copies. This is the
+direct sum construction of \cite[Definition 6.7 and following
+paragraph]{OAI}. No smoothness of $R_m$ is required.
+
+For each $T\in\mathcal O(R_m)$ let $T_i$ be the relative
+closure of its projection in $R_i$. Fix $b\in R_0(\mathbb C)$
+and a nonempty finite list of optima of $X_b$. Choose one very
+general point $x_{i,Z}$ for each slot and list member, so that
+each prefix $(b,x_{1,Z_1},\ldots,x_{i,Z_i})$ realizes the joint
+flag dimension of $P_i=\{b\}\times\prod_{j\le i}Z_j$.
+Simultaneous choice works by dominance of coordinate projections
+from the product of the choices, since repetitions use distinct slots.
+
+Starting at $b_0=b$, try at step $i$ to choose a list member
+$Z_i$ that is a component of none of the fibers $T_i(b_{i-1})$,
+then append $x_{i,Z_i}$ to form $b_i$. If all steps succeed,
+enlarge $P_m$ inside $R_m$ to an optimum $T$ of no larger
+defect, again by maximizing dimension. A component $W_i$ of
+$T_i(b_{i-1})$ containing $Z_i$ strictly contains it. Therefore
+\[
+ d(W_i)-d(Z_i)\ge 1+\dim W_i-\dim Z_i
+ \ge 1+\dim T_i-\dim T_{i-1}-\dim Z_i
+\]
+by optimality and the fiber dimension inequality. With
+$\Delta_i(T)=d(T_i)-d(T_{i-1})$ and likewise for $P$, we have
+\[
+ \Delta_i(T)-\Delta_i(P)
+ \ge d(\{b_{i-1}\}\times W_i)-d(\{b_{i-1}\}\times Z_i)
+ \ge d(W_i)-d(Z_i).
+\]
+Indeed first forget the last slot in Lemma~\ref{lem:increment},
+using equality for the slice of $P_i$ by the choice of both
+prefixes, then retain just the last slot on the two slices.
+Summing gives $e(T)-e(P_m)\ge m-\dim T_0>0$, a contradiction.
+
+Thus for one common prefix every listed optimum is a component
+of some $T_i(b_{i-1})$. Projecting a projective closure to fewer
+factors cannot increase its Segre degree by nonnegativity of
+multidegrees. Fixing the prefix is a linear section on the
+Segre variety, so the total degree of the components of each
+fiber is at most $\deg T$, by successive hyperplane sections
+and restriction to the open part. Consequently the computable
+sum of degrees over $\mathcal O(R_m)$ bounds every finite
+list. This proves finiteness and the claimed recursive bound,
+completing the proof of Theorem~\ref{thm:pg}.
+
+\section{Recovering the representations lost by the adjoint}\label{sec:lift}
+
+We use the following two inputs of the pure-variation manuscript
+\cite{AG}, with its comparison hypotheses as in its Section 1.
+We detail their scope because the passage from an adjoint
+representation to an arbitrary coefficient is essential here.
+\begin{enumerate}
+\item For an integral polarizable pure variation on a smooth
+connected complex quasi-projective base, make the finite cover
+and pointed spread in \cite[Sections 6--7, proof of Proposition 7.1]{AG}.
+On this spread the rational local system of the Lie algebra of
+connected monodromy has finite orbit under transport in the
+parameter base. We use the assertion at the start of the
+extension step of that proof, before the adjoint is extended.
+The spread has a section and a smooth relative projective
+compactification with relative normal crossings boundary.
+\item For such a variation on the complexification of a smooth
+connected quasi-projective variety over $k=\overline{\mathbb Q}$,
+write $H$ for its connected algebraic monodromy and $J=H^{\rm ad}$.
+By \cite[Propositions 4.1 and 5.1]{AG}, after finite \'etale cover
+the Lie variation $\mathfrak h$ has a filtered regular singular
+connection over $k$, including its bracket, and an arithmetic
+dyadic realization with image in $J(\mathbb Q_2)$. The latter
+extends over a good model away from finitely many primes with
+punctual purity of weight zero for all embeddings.
+\end{enumerate}
+Here and below a rational variation with a full invariant lattice
+qualifies as integral. The cited inputs invoke the comparison results
+of \cite{ADC,MAP,OAI}. We do not assume a realization theorem for
+general coefficient systems.
+
+\begin{lemma}\label{lem:spread}
+After finite \'etale cover, a polarizable pure integral variation
+$V$ on $S$ is the restriction, as a rational variation, of a
+polarizable pure variation with invariant lattice on the
+complexification of a smooth connected quasi-projective variety
+over $k$.
+\end{lemma}
+\begin{proof}
+Work on the connected monodromy cover used in the first input.
+Write $\rho:\pi_1(S)\to H(\mathbb Q)$ for the monodromy there,
+reusing $S$ for the cover. The group $H$ is connected semisimple
+by \cite[Theorem 1]{Andre}. For trivial $H$ the variation is
+constant by the fixed part theorem and we can use a point, or
+pull back that constant to a spread of $S$.
+Otherwise, on a finite-index subgroup of the parameter group
+the adjoint local system is preserved up to isomorphism.
+The conjugating matrices normalize its Zariski closure
+$H^{\rm ad}$ in the adjoint representation. As outer
+automorphisms of this semisimple adjoint group form a finite group, there are only finitely many
+induced outer actions. This assertion is independent of the
+conjugating matrix, since two choices differ by a centralizer.
+For the kernel of that action, conjugate over $\mathbb C$ by a
+lift to $H$ of the inner automorphism. The transported $\rho$
+then differs from the original by a homomorphism
+$\pi_1(S)\to Z(H)(\mathbb C)$. There are finitely many such
+homomorphisms by finite generation and finiteness of the center.
+Complex equivalence of two rational local systems implies rational
+equivalence here: the space of intertwiners is defined by rational
+linear equations and invertibility is a nonempty open condition.
+Thus the original rational local system has finite orbit.
+
+Apply \cite[Theorem 1.1, $(1)\Rightarrow(3)$]{EK} to this
+variation on the fiber. The spread is a good algebraic morphism
+and the section supplies hypothesis III. The finite \'etale
+base change descends to $k$ by \cite[Theorem 1.1]{Lan}. This
+gives the required extended variation on the complex total
+space. We can pass to further finite covers of that space,
+restricting to a connected component above the original fiber.
+\end{proof}
+
+\begin{proposition}\label{prop:anchor}
+On a dense open after finite \'etale cover, $V$ is a quotient
+of the tensor product of a constant pure variation and the
+pullback, by a complex algebraic map, of an anchor in the sense
+of \cite[Definition 6.5]{OAI}.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:spread}. We work with the extended variation,
+again written $V$, on $X_{\mathbb C}$, with $X$ over $k$.
+Pass to connected monodromy and apply the second input above
+to this extended variation. In what follows $H$ is its own
+monodromy closure, so its given action on a fiber $V_o$ is
+faithful. The constant case uses the unit anchor. We can restrict
+to an affine $k$-open meeting the original fiber, choosing it
+from an affine cover. Connected finite \'etale covers and
+restriction to dense opens preserve the connected closure.
+Choose $o\in X(k)$ on the resulting affine base.
+
+\medskip\noindent\textbf{The matched system.}
+Inside $\operatorname{End}(V_o)$ let $D$ be the rational linear
+span of the monodromy matrices. It is also the linear span of $H$
+by density. On $X^2$ use the sub-local system $L$ of
+$V\boxtimes V^\vee$ with fiber $D$ at $(o,o)$, with action
+$(h_1,h_2)A=h_1 A h_2^{-1}$. This is a Hodge subvariation.
+Indeed at the diagonal base point the Hodge homomorphism
+normalizes $H$ by normality in the generic Mumford--Tate group
+\cite[Theorem 1]{Andre}, so conjugation preserves $D$. The
+orthogonal projector for the product polarization onto $D$ is
+defined there and invariant under both monodromies. It is
+of type $(0,0)$ there and hence everywhere by the theorem of
+the fixed part. Thus $L$ is polarizable of weight zero and
+inherits a full lattice. If $U_i$ run through the distinct
+irreducible complex constituents of $V_o$, semisimplicity
+and the double centralizer theorem give
+\[
+           D_{\mathbb C}=\bigoplus_i\operatorname{End}(U_i)
+\]
+acting by the identity on multiplicity factors. As modules for
+$H\times H$ the summands are irreducible and pairwise distinct.
+The identity matrix is cyclic even under the first monodromy
+alone and is a Hodge vector at $(o,o)$.
+
+\medskip\noindent\textbf{The arithmetic local system.}
+The central isogeny $H\to J$ identifies sufficiently small
+open subgroups $U\subset H(\mathbb Q_2)$ and
+$U'\subset J(\mathbb Q_2)$ by the local inverse theorem.
+First restrict the actual Betti monodromy to $U$ by a
+connected finite cover, descending the cover to $k$. Its
+dyadic closure still maps into $U'$ (take compact open
+subgroups). After extending the number field of definition
+we can suppose that the arithmetic image is in $U'$ as well:
+the inverse image is open and contains the geometric group.
+Extend the cover over a localized smooth model. The same
+inclusion holds on that model by surjectivity from its generic
+fiber on fundamental groups. The inverse on $U'$ gives an
+arithmetic lift agreeing with the actual Betti representation
+on the geometric group. Use this lift in both variables on
+the square. The diagonal identity is fixed by arithmetic
+conjugation at the rational base point, enlarging the field
+for that point.
+
+For a closed point the adjoint eigenvalues have absolute value
+one under every embedding, with the usual residue field powers
+when projecting to either factor. In a maximal torus containing
+the semisimple part of the lift, every character has a positive
+multiple in the root lattice since $H$ is semisimple. Its value
+is therefore algebraic of absolute value one under every
+embedding. This proves punctual purity for the matched system,
+including for constituents with nontrivial central character.
+
+\medskip\noindent\textbf{The connection.}
+Use the descended bundle of Lie frames of $\mathfrak h$, taking
+the connected choice of inner frames determined by a marking.
+More explicitly the components of Lie isomorphisms modulo $J$
+form a finite \'etale scheme over $X$. The marked choice gives
+a section over $\mathbb C$ by inner monodromy and hence over $k$
+by invariance of finite \'etale covers. Call the resulting
+$J$-torsor $P$. It has the horizontal distribution from the
+bracket connection. Over $\mathbb C$ it has a finite \'etale
+cover by the torsor of $H$-frames for $V$. To see algebraicity,
+present $H\subset\operatorname{GL}(V_o)$ as the stabilizer of
+a tensor line by Chevalley's theorem. That line has a fixed
+generator since $H$ is semisimple. Transport the generator
+as a global horizontal tensor. It is algebraic by regular
+singular comparison, and the frames preserving it give the
+algebraic reduction to $H$. Differentiation into Lie frames
+is algebraic by the same comparison for the inclusion of
+$\mathfrak h$ in the endomorphism bundle. On fibers this is
+the central isogeny, so the map is finite \'etale by local
+triviality of the torsors.
+
+Descend the finite cover to $k$ using \cite[Theorem 1.1]{Lan}
+on $P$. The $H$-action descends too: it is an isomorphism
+between the two finite covers pulled back over $P\times H$
+by projection and by the action through $J$. Use full faithfulness
+there and check the action law after base change.
+Horizontality lifts uniquely through the \'etale map.
+The associated bundle for $D$ on the product of the two
+lifted torsors has, over $\mathbb C$, exactly the original
+regular singular connection on $L$.
+
+\medskip\noindent\textbf{The filtration.}
+In compatible flat coordinates let $G$ be the generic
+Mumford--Tate group of $V$. The Hodge cocharacters $\mu_x$
+project to the same cocharacter of $G/H$. Indeed $G/H$ has a
+faithful representation obtainable as a subquotient of tensor
+constructions on $V_o$. The associated variation has trivial
+monodromy and is constant by the fixed part theorem.
+Here one may split the subquotient by reductivity and use the
+corresponding invariant projector. Multiplication
+$H\times Z_G(H)^\circ\to G$ is an isogeny onto $G$ with finite
+kernel. After one common power $N$ we can therefore write
+\[
+                \mu_x(z^N)=\lambda_x(z)\,\nu(z)
+\]
+with $\lambda_x$ in $H$ and $\nu$ in the connected centralizer,
+independent of $x$. Indeed the projection of the centralizer
+to $G/H$ is an isogeny and a lifted cocharacter is unique.
+The $\lambda_x$ are conjugate in $H$ since their images in
+$J$ are conjugate. On $D$ the centralizer cancels, leaving
+the action $A\mapsto\lambda_x(z)A\lambda_y(z)^{-1}$.
+Its indices are multiples of $N$.
+
+Choose a representative $\lambda$ of the common conjugacy
+class in a split maximal torus over $k$. Rescaling the adjoint jumps by $N$ preserves the flag. The
+filtration of the adjoint Lie algebra specifies the reduction of $P$ to
+the parabolic of the projected cocharacter: its stabilizer
+is the parabolic, as is seen from the root decomposition.
+The reduction is algebraic over $k$ because the filtration
+and the orbit map are defined there and the orbit is the
+projective flag variety. Pull it to the lifted torsor, where
+the group is the parabolic $P_\lambda$ of $H$. On $D$ take
+the filtration for $(\lambda,\lambda)$ dividing all indices
+by $N$. It is defined over $k$ and preserved by
+$P_\lambda\times P_\lambda$, by the cocharacter limit
+criterion in the representation on $D$. The two reductions
+thus define the filtration over $k$, and the calculation
+with $\mu_x,\mu_y$ identifies it with the original one.
+At the diagonal the identity is independent of the common
+frame, giving the required $k$-rational de Rham vector.
+
+This proves every anchor condition. Finally the map
+$X_{\mathbb C}\to X_{\mathbb C}^2$, $x\mapsto(x,o)$, pulls
+$L$ back to a system whose evaluation on the constant $V_o$
+surjects onto $V$ as a variation, since the span contains
+the identity in flat coordinates. Restrict to the original
+fiber and its cover.
+\end{proof}
+
+\section{Arbitrary extension classes}\label{sec:extensions}
+We work rationally. Throughout this section a generator on a
+smooth complex base $S$ means
+\[
+                R^j f_* L(i), \qquad j=\dim(Y/S),
+\]
+where $f:Y\to S$ is smooth affine, $L$ is pulled back by an
+algebraic map to an anchor over $k$, and a good relative
+compactification is available. The families and maps to the
+anchors can have arbitrary complex coefficients. All constructions
+in this section may first be made on a dense open. We keep
+track of the need to pass to a cover separately.
+
+\begin{lemma}\label{lem:gens}
+Every finite list of generators on a smooth connected affine
+complex base, after shrinking, comes by pullback from a joint
+list of path-geometric triples over $k$. One can take the
+map of the shrunken base to be a locally closed immersion.
+Tensor products of generators are generators.
+\end{lemma}
+\begin{proof}
+Spread out the finite algebraic data of the base, families,
+maps to the fixed anchor bases and compactifications with
+boundary strata over a smooth integral parameter variety over
+$k$. The original parameter is generic over $k$. Shrinking
+over $k$ and then taking a dense open of the original base
+gives the required smooth total base and families with good
+compactifications. Indeed all nonempty opens of the integral
+spread defined over $k$ meet the geometric generic fiber
+densely when it is integral, as we may arrange by geometric
+integrality of the original base. Affineness can be preserved
+by spreading equations in relative affine space. The inclusion
+of the fiber gives the immersion. The ordinary cohomology
+triples and base change are supplied by
+\cite[Proposition 10.1]{OAI}. Their degrees and coefficients
+are those of Definition 6.7 there. For tensor products use
+fiber products over $S$ and the external product of the
+anchors on their product base. K\"unneth and affine vanishing
+with local coefficients leave only the top degrees in the
+sum of the two relative dimensions. The anchor conditions are
+preserved as in \cite[after Definition 6.7]{OAI}.
+\end{proof}
+
+\begin{proposition}\label{prop:realize}
+For any admissible graded-polarizable integral variation $V$
+on $S$, there is a connected finite \'etale cover of a dense
+open on which $V$ is a subquotient of a finite sum of
+generators tensored with arbitrary constant mixed Hodge
+structures.
+\end{proposition}
+\begin{proof}
+We may use rational variations admitting a lattice throughout.
+For pure variations use Proposition~\ref{prop:anchor} with
+relative dimension zero. For a point the assertion holds with
+the unit generator. In the induction write
+\[
+           0\longrightarrow A\longrightarrow V
+             \longrightarrow B\longrightarrow 0
+\]
+with $B$ the top weight graded piece. Apply the induction
+hypothesis to $A$ and the pure result to $B$ and $B^\vee$.
+Take a common connected covering and affine open, shrinking
+the original base to make all intermediate covers finite
+\'etale and preserve the constructions. This is possible
+since the image of a proper closed subset under a finite
+dominant map of irreducible varieties of equal dimension is
+proper. The class of subquotients has the required tensor
+closure by Lemma~\ref{lem:gens}. Put $D=B^\vee\otimes A$ and
+take $E$ to be the pullback of $B^\vee\otimes V$ along the
+identity section of $\operatorname{End}(B)$. Thus
+\[
+              0\longrightarrow D\longrightarrow E
+                \longrightarrow\mathbb Q(0)\longrightarrow0.
+\]
+Evaluation $E\otimes B\to V$ is surjective, as seen on $A$
+and on the quotient. It suffices to treat $E$.
+
+\medskip\noindent\textbf{Two marked points.}
+Keep the preceding affine base $S$ fixed for coefficients.
+Choose $a\in S(\mathbb C)$. Over a dense open $U$ of $S$
+there is a smooth family of connected affine curves $C_x$
+in $S$ with disjoint sections $a,x$. In dimension one take
+the fixed curve. Otherwise take successive general hypersurfaces
+of sufficiently high degree through the two points over the
+function field of the moving point. The systems separate
+tangent directions at the two base points and are embeddings
+off them in the sense that the induced maps there are locally
+closed immersions. Bertini gives smoothness there and geometric
+irreducibility at each cut down to dimension one, and the two
+prescribed points are smooth by the tangent condition.
+The generic choices exist over the infinite function field.
+Spread out and shrink. These curves are closed in the affine
+base and the total family is affine over $U$.
+
+For each coefficient variation $M$ used below put
+\[
+           F(M)_x=H^1(C_x,\{a,x\},M).
+\]
+This is exact on the finite diagrams under consideration.
+Indeed relative degree zero vanishes by evaluation at $a$
+and degrees above one vanish by affineness and the sequence
+of the pair. We use the natural mixed Hodge structures and
+maps on these groups. More explicitly, extend by zero from the
+complement of the two sections, then take ordinary direct image
+to $U$. The localization triangle computes the shifted cone of
+restriction to the two sections in mixed Hodge modules
+\cite[Theorem 3.27, following remark and Section 4]{Saito}.
+Shrink once so the finitely many cohomology objects are
+smooth and base change holds. These assertions can be
+checked on constructible complexes by generic base change
+and stratification. The exact sequences on fibers are then
+sequences of variations. In particular $F$ commutes with
+tensoring by a constant by the projection formula.
+
+The boundary map to $F(E)$ takes
+$T_x=E_a\times_{\mathbb Q(0)}E_x$ into $F(D)$, since the two
+scalar values agree. Together with projection to the first
+factor it gives an injection
+\[
+                    T\hookrightarrow E_a\oplus F(D).
+\]
+Indeed a pair in the kernel comes from a flat section on
+$C_x$ zero at $a$, so is zero. Also $T\to E$ is surjective.
+The constant factor $E_a$ here is unrestricted. In the notation
+of the proposition it is the tensor product of the unit generator
+with a constant. By exactness
+it remains to handle $F(M)$ for one generator $M$.
+
+\medskip\noindent\textbf{Keeping the degree equal to the relative dimension.}
+Write $M=R^j f_*L$, suppressing a Tate twist. Put
+$Z_x=Y\times_S C_x$ and let $D_x'$ be the inverse image of
+the two sections. The relative Leray sequence gives
+\[
+   F(M)_x \simeq H^{j+1}(Z_x,D_x',L).
+\]
+Indeed every row has only the first relative column by the
+same vanishing, using the good compactification for local
+constancy and base change. Equivalently apply relative
+cohomology on the curve to the truncation filtration of
+the direct image, where each cohomology local system
+contributes in relative degree one. This also proves
+compatibility with the variations using the preceding
+mixed Hodge module construction.
+
+The $Z_x$ are smooth affine of dimension $j+1$, with smooth
+divisor $D_x'$. With $s$ its defining section in
+$\mathcal O(D_x')$ form the variety affine over $Z_x$
+given by
+\[
+          W_x=\{(u,v):uv=s,\ u\in\mathbb A^1,\
+                                    v\in\mathcal O(D_x')\}.
+\]
+It is smooth of dimension $j+2$ since $s$ cuts out a smooth
+divisor. In families this gives smoothness over $U$. Use the idempotent resetting $(u,v)$
+to $(1,s)$, and denote the kernel of its pullback by a
+subscript $0$. Then
+\[
+           H^{j+2}(W_x,L)_0
+               \simeq H^{j+1}(Z_x,D_x',L)(-1).
+\]
+Here $L$ is always pulled back. To verify this adaptation of
+\cite[(6.3)]{OAI}, take the relative group of $W_x$ modulo
+the inverse image of $D_x'$. Map it to absolute cohomology
+and restrict it to the relative pair on $u\ne0$. Both maps
+are isomorphisms on the kernel. This can be checked on
+direct images over $Z_x$. Off the divisor the comparisons
+are identities. In a coordinate polydisk at the divisor
+the coefficient is constant and $uv=z_1$. Scaling $u,v$
+to zero and changing $z_1$ accordingly retracts the pair
+to its common central subset. The relative stalk vanishes
+and the reset is the identity on absolute stalk cohomology.
+On $u\ne0$ the pair is a product with $\mathbb G_m$, with
+zero relative stalk at the divisor. K\"unneth there selects
+the $H^1(\mathbb G_m)$ factor in the kernel. All arrows are
+induced by maps of pairs or exterior products. They give
+the stated isomorphism in variations after shrinking.
+A good compactification for $W$ exists after shrinking by
+resolution in characteristic zero. Thus a twisted generator
+of relative dimension $j+2$ supplies the required subobject.
+This completes the induction.
+\end{proof}
+
+\section{Finiteness with arbitrary constants}
+\begin{lemma}\label{lem:constant}
+Suppose that for the joint variation of $V$ on every power
+of $S$ there are finitely many $e$-optima on each locally
+closed input. The same holds after adjoining an arbitrary
+constant mixed Hodge structure $C$.
+\end{lemma}
+\begin{proof}
+On a power we may include $C$ just once. Thus it suffices
+to prove the one-base assertion with $S$ allowed to be any
+such power. Fix the input $X$. Set $m=d(C)+1$ and consider
+the finite list of optima on $X^m$ for $V$ alone.
+Repeat the common-section argument in
+Section~\ref{subsec:arithpower} with $R_i=X^i$ and a point
+at the root. Start with any finite list of optima for $V+C$
+on $X$ and take the very general samples for the joint list
+\emph{including} $C$. If there is no common section, each
+successive $Z_i$ is strictly contained in a fiber component
+$W_i$ as there. Enlarge $P=\prod_i Z_i$ to an optimum $T$
+for $V$ alone with $e_V(T)\le e_V(P)$. Include $C$ at the
+root and in all the prefix and last-slot projections. By
+Lemma~\ref{lem:increment} the excess of the $i$th increment
+for $T$ over that for $P$ is at least
+\[
+ d_{V+C}(W_i)-d_{V+C}(Z_i)
+       \ge 1+\dim T_i-\dim T_{i-1}-\dim Z_i.
+\]
+Consequently $e_{V+C}(T)-e_{V+C}(P)\ge m$. But adjoining
+$C$ increases each orbit dimension by between zero and
+$d(C)$, by projection and the product bound. This is a
+contradiction. A common section bounds the length of every
+finite list by the same sum of Segre degrees, proving finiteness.
+\end{proof}
+
+\begin{theorem}\label{thm:all}
+For every admissible graded-polarizable integral variation
+on a smooth complex quasi-projective variety, the $e$-optima
+of every locally closed input form a finite set. For the
+fixed embedded variation their total degree is bounded in
+terms of the degree of the input.
+\end{theorem}
+\begin{proof}
+Work first on the open cover of Proposition~\ref{prop:realize}.
+For the direct sum of the generators, finiteness on all powers
+follows from Lemma~\ref{lem:gens} and Theorem~\ref{thm:pg},
+using the immersion also on powers. Apply Lemma~\ref{lem:constant}
+and then the subquotient assertion of Lemma~\ref{lem:increment}.
+Downstairs every optimal variety lifts to an optimal component
+over it, since a strict enlargement on the finite cover has
+strictly larger dimensional closed image and preserves generic
+data under projection. Optima meeting a dense open restrict
+to optima there and are recovered by relative closure. On
+the complement repeat on a stratification by smooth locally
+closed subsets, using Noetherian induction. Indeed an optimum
+whose generic point lies in a stratum is optimal on intersection
+with that stratum, by taking relative closures of any proposed
+enlargements. This proves finiteness for any such variation.
+Now apply Section~\ref{subsec:arithpower} once more using only
+finiteness on the single incidence input over the parameter
+space. This gives the degree bound without a computability
+claim for abstract variations.
+\end{proof}
+
+\section{From optima to the atypical locus}\label{sec:period}
+We specify the period quotient in the definition of atypicality.
+Use the arithmetic quotient for the generic datum, at a level
+where the period map is defined. One may work on a finite
+\'etale cover to do this. Indeed at level four the algebraic
+monodromy closure is connected and contained in the generic
+group \cite[Lemma 6.3]{OAI}. Strict special subvarieties upstairs
+and downstairs correspond by taking irreducible components of
+inverse images and their images. To check this, dimensions and
+generic groups are invariant under dominant generically finite
+pullback, in compatible markings. Under a finite \'etale map
+components above irreducible subvarieties dominate them by
+flatness. An enlargement downstairs lifts to one containing
+the chosen component, and strict enlargements upstairs have
+strictly larger dimensional images. Thus maximality for the
+generic group is preserved. The numerical test is unchanged.
+For singularities use the specified quotient, or take the
+images from the chosen cover if defining that test upstairs.
+We make no invariance assertion for singularities under
+a change of quotient.
+
+By \cite[Theorem 1.1]{BBT}, in the form \cite[Theorem 3.29]{Khe},
+the period map factors through
+a dominant algebraic morphism $p:S\to T$ followed by a
+closed analytic immersion. We use the reduced image closure,
+so that $r(Z)=\dim\overline{p(Z)}$. We first prove the result
+allowing any prescribed proper closed subset of $S$ in the
+singularity clause. The following arguments adapt the
+defect comparison in \cite[Section 4]{Goel26} and
+\cite[Sections 2--3]{Gray}. We give them since the distinction
+between the two defects also governs density.
+
+\begin{lemma}\label{lem:period}
+Every optimum for $\delta=d-r$ on a locally closed input is
+an optimum for $e=d-\dim$ there.
+\end{lemma}
+\begin{proof}
+Let $Z$ be such a $\delta$-optimum and let $U$ be a strict
+irreducible relatively closed enlargement. Put
+$C=\overline{p(Z)}$. Every component $W$ of
+$U\cap p^{-1}(C)$ containing $Z$ dominates $C$, so
+$r(W)=r(Z)$. A very general point of $W$ over the dense open
+of $C$ attained by $Z$ has the very same period in the
+quotient as some point of $Z$. Their structures are rationally
+isomorphic. By specialization on $Z$ we get $d(W)\le d(Z)$,
+with reverse inequality by inclusion. Hence $W=Z$ by
+optimality. Near a general point of $Z$ the fiber of $p|_U$
+therefore has the same reduced germ as the fiber of $p|_Z$. The fiber
+dimension inequality gives
+$\dim Z-r(Z)\ge\dim U-r(U)$. Subtracting these dimensions from
+the two strictly ordered period defects gives the result.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+At a very general smooth point $z$ of a strict special
+subvariety $Z$, write $F$ for the local period lift.
+The inverse image of $M_Z(\mathbb C)F(z)$ has reduced germ
+$(Z,z)$. For every irreducible enlargement $U$ in $S$,
+\[
+                   \dim U-\dim Z\le d(U)-d(Z).
+\]
+\end{lemma}
+\begin{proof}
+Include a Tate line. Choose rational Hodge vectors detecting
+$M_Z$ by \cite[Lemma 6.1]{OAI} and clear their denominators.
+A finite tuple can be treated as one vector in a sum. Its
+local Hodge locus contains $Z$ near $z$. We may choose $z$ so
+that for every such tensor construction every component of the
+space of integral Hodge classes through a lift of $z$ has image
+containing $Z$. Indeed by \cite[Theorem 1 and Corollary 2]{BPS}
+these component images are closed algebraic and there are only
+countably many. The stabilizer of the tuple has constant dimension
+under continuation on the component. The generic group of its
+image has dimension at most $\dim M_Z$, by taking a Hodge-generic
+point of the image and lifting. In compatible markings it contains
+$M_Z$, so equality follows by connectedness. Specialness forces
+the image to equal $Z$. Locally at the given lift all irreducible
+germs of the tensor locus are accounted for in this way.
+
+Every flag on the smaller orbit satisfies the detecting conditions,
+since $M_Z$ fixes the tuple. Conversely the flags of $Z$ near $z$
+belong to this orbit by conjugacy of the Deligne cocharacters on
+a marked branch \cite[Lemma 6.2]{OAI}. This proves the germ
+assertion. Use a local irreducible branch of $U$ through this
+germ, carrying its generic tensors in the same marking. These
+tensors remain Hodge along the branch by analytic continuation
+from the smooth locus. The flags thus lie in the orbit
+$M_U(\mathbb C)F(z)$, again by local constancy of the conjugacy
+class. The smaller orbit inside it is smooth locally closed of
+codimension $d(U)-d(Z)$. Pulling back that many local equations
+and applying the analytic dimension theorem on the branch of
+dimension $\dim U$ gives the inequality.
+\end{proof}
+
+\begin{theorem}\label{thm:finite}
+There are finitely many maximal strict special subvarieties
+satisfying $\delta(Z)<\delta(S)$. One can also include all strict
+special subvarieties contained in any fixed proper closed
+algebraic subset. In particular the atypical locus is a finite
+union of proper special subvarieties.
+\end{theorem}
+\begin{proof}
+Enlarge any numerically atypical $Z$ maximally subject to
+$\delta\le\delta(Z)$. The enlargement is proper and
+$\delta$-optimal. It is special, since keeping the generic group
+in an enlargement cannot increase $\delta$. Use
+Lemma~\ref{lem:period} and Theorem~\ref{thm:all}.
+
+For a maximal strict special $Z$ contained in the prescribed
+closed subset, every strict irreducible enlargement $Y$ there
+fails to be special. It therefore lies strictly inside some
+irreducible $U$ with $d(U)=d(Y)$. Lemma~\ref{lem:local} gives
+$e(Z)\le e(U)<e(Y)$. Thus $Z$ is optimal in that closed
+subset. Apply Theorem~\ref{thm:all} again. For the singularity
+clause take $p^{-1}(\operatorname{Sing}T)$. If one tests instead
+where the constructible image fails to be a smooth locally
+closed analytic germ, use the inverse image of
+$\operatorname{Sing}T\cup\overline{T\setminus p(S)}$.
+Indeed the constructible image contains a dense open of $T$,
+so its analytic closure locally is all of $T$. A locally closed
+smooth image germ must therefore be the entire smooth germ
+there. Algebraic and analytic closures agree for constructible
+sets. Both choices give proper algebraic subsets.
+\end{proof}
+
+\section{Typicality and exceptional fibers}\label{sec:blowup}
+
+We distinguish a component of an inverse image from a component
+of an intersection in the period image. This distinction affects
+the density question even for families of abelian varieties.
+Here typicality uses the displayed dimension test and the
+singularity clause of \cite[Definition 4.16]{Khe} and
+\cite[Definition 2.2]{BKU}, applied to a strict special
+subvariety of the base. In particular the numerical comparison
+uses the dimension of its own period image.
+
+\begin{theorem}\label{thm:blowup}
+There is a smooth connected projective complex surface with a
+polarized integral variation of weight one coming from an abelian
+scheme, with proper period map and smooth period image, whose
+typical Hodge locus is nonempty but whose full Hodge locus is
+a union of two curves.
+\end{theorem}
+
+\begin{proof}
+Use connected Siegel modular varieties $\mathcal A_g$ at a fixed
+sufficiently deep neat principal level, with their universal
+abelian schemes. The very general weight-one group is
+$\operatorname{GSp}_{2g}$. Indeed a rational tensor Hodge
+throughout the Siegel domain is fixed by all the Hodge
+homomorphisms there. They generate the similitude group as
+an algebraic group by simplicity of the adjoint group and the
+weight homotheties. Apply countability in a marking.
+
+We need the fact that for $g\ge3$ the exceptional set where this
+group drops is a countable union of algebraic subsets of
+codimension at least two. Algebraicity and countability follow
+from the Hodge locus theorem \cite{BPS} applied to extra tensors.
+For the codimension, on a marked branch of such a locus the flags
+lie in the orbit of its generic group. In the usual coordinates
+at a Siegel point the negative tangent space $W$ of this orbit
+is a subspace of the symmetric $g$-by-$g$ complex matrices.
+Indeed the symplectic Lie algebra splits into diagonal blocks of
+degree zero and symmetric off-diagonal blocks of degrees $\pm1$
+in dual unitary bases. Since the subalgebra is defined over the
+reals and stable under the Hodge decomposition, it also contains
+the conjugate block. Bracketing twice gives
+\[
+ X\overline{Y}Z+Z\overline{Y}X\in W
+ \qquad(X,Y,Z\in W).
+\]
+If $W$ were full the opposite blocks and their brackets would
+give the entire symplectic Lie algebra, and the weight would give
+the full group. If $W$ were a hyperplane, diagonalize the complex
+symmetric matrix of its defining linear form by unitary
+congruence. Such diagonalization follows by maximizing the
+absolute value of the quadratic form on the unit sphere, where
+first variation in a perpendicular direction and its imaginary
+multiple kills both cross terms, then inducting on the orthogonal
+complement. Thus $W$ contains every off-diagonal symmetric matrix
+unit $S_{ij}=E_{ij}+E_{ji}$. For distinct $i,j,k$ the displayed
+operation on $S_{ij},S_{jk},S_{ki}$ gives $2E_{ii}$, a
+contradiction. This proves the codimension assertion since the
+ambient period map is locally an isomorphism.
+
+Take $x\in\mathcal A_3$ representing the product of a very
+general elliptic curve and a very general principally polarized
+abelian surface, chosen jointly. Its group is
+$\operatorname{GSp}_2\times_{\mathbb G_m}\operatorname{GSp}_4$
+with common multiplier. In fact it preserves the splitting, and
+projects onto both groups. The derived factors have nonisomorphic
+simple Lie algebras, so the derived group is the full product
+by the subdirect product lemma. The scalar homotheties give the
+remaining dimension.
+
+Choose smooth connected projective curves
+$C\subset\mathcal A_3$ through $x$ and $D\subset\mathcal A_4$
+such that every point of $C\setminus\{x\}$ and of $D$ has full
+group in its respective factor. To see this, use the normalization
+of the Satake compactification in the finite level cover.
+The boundary has codimension $g$ by finiteness and the Satake
+stratification \cite[\S\S1, 4, (4)]{GHSiegel}. In projective
+embeddings cut by $\dim\mathcal A_g-1$ very general hyperplanes,
+requiring all to pass through $x$ in the first case. For each
+exceptional subset away from the required point, incidence at
+a varying point imposes one independent condition per hyperplane,
+more than the dimension of the subset. Its image in the parameter
+space has proper closure. The same argument avoids the boundary.
+Countably many such exclusions are possible over $\mathbb C$.
+Bertini gives smoothness off the base point, and the differentials
+can be chosen independent at $x$. Take a connected component,
+the one through $x$ in the first case.
+
+On $T=C\times D$ take the direct sum of the two universal
+$H^1$ variations. The derived group at every point is the
+product of the indicated derived groups, again because their
+simple Lie algebras are pairwise nonisomorphic. Indeed a subalgebra
+surjecting onto each simple factor is the full sum in this case,
+by induction since any simple common quotient would require an
+isomorphic factor. The multiplier is common. Thus the only
+drop is on $W=\{x\}\times D$, and there are no further drops
+there. The joint period quotient can be taken to be the product
+of the two Siegel varieties, with period map the inclusion.
+The generic flag dimension is $6+10=16$ and along $W$ it is
+$1+3+10=14$.
+
+Fix $y\in D$ and take $S=\operatorname{Bl}_{(x,y)}T$ with
+the pulled-back abelian scheme and variation. The period map
+is the blowdown followed by the inclusion. The entire Hodge
+locus is the union of the strict transform $W'$ and the exceptional
+curve $E$. Each is special. Its only strict irreducible enlargement
+is $S$, with larger generic group. No point of either curve is
+itself special, since the point group is the same as that of
+the curve in compatible markings. We obtain
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Subvariety & $\dim$ & $d$ & $r$ & $\delta = d-r$ & $e = d-\dim$ \\
+\midrule
+$S$  & $2$ & $16$ & $2$ & $14$ & $14$ \\
+$W'$ & $1$ & $14$ & $1$ & $13$ & $13$ \\
+$E$  & $1$ & $14$ & $0$ & $14$ & $13$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The period image $T$ is smooth. Therefore $E$ is typical and
+$W'$ atypical. The typical locus is $E$, proving the assertion.
+\end{proof}
+
+The example applies to the literal formulations of
+\cite[Conjecture 2.7 and Theorem 3.9]{BKU},
+\cite[Conjecture 4.17(b) and Theorem 1.4]{Khe} and
+\cite[Theorem B(4)]{Gray}. It has a smooth closed period image,
+so no choice of boundary convention is involved. The restriction
+hypothesis in \cite[Definition 1.1]{Gray} holds by pullback of
+the universal families at level over $k$ (use the geometric
+presentation in Section~\ref{sec:cycles}). The dimension equality
+at the start of \cite[\S10.1]{BKU} concerns an intersection
+component in the image. The assertion immediately before
+\cite[Definition 4.16]{Khe} passes from a component of the
+inverse image in Proposition 4.11 there to such an image
+component. Here $E$ is a component of the inverse image of the
+product-type Hodge locus, while its image is a point on the
+curve $W$ in that intersection.
+
+
+\subsection{A density criterion on the base}
+
+\begin{theorem}\label{thm:typical}
+For the admissible mixed variations on a smooth irreducible $S$
+considered here, the following are equivalent.
+\begin{enumerate}
+\item The full Hodge locus is Zariski dense.
+\item The typical Hodge locus is Zariski dense.
+\item Some strict special $Z$ satisfies
+\[
+       \dim S-\dim Z=d(S)-d(Z),\quad\text{or equivalently}\quad
+       e(Z)=e(S).
+\]
+\end{enumerate}
+In the pure case both density conclusions can be taken in the
+usual complex topology. The equality in (3) alone implies density
+of the full Hodge locus without arithmetic comparison.
+\end{theorem}
+
+\begin{proof}
+By the finiteness of the maximal atypical special subvarieties,
+(1) implies (2), and the converse is immediate. For a strict
+special $Z$ we have $e(Z)\le e(S)$ by the local codimension
+inequality for special subvarieties. If all these inequalities
+are strict, enlarge each $Z$ maximally subject to defect at most
+$e(Z)$. The resulting proper optima form a finite list by
+Theorem~\ref{thm:all}. They contain the whole Hodge locus, proving
+necessity.
+
+Here is the local argument for sufficiency. Write $G=M_S$,
+$H=M_Z$, in a common marking with Tate included, and let
+$F$ denote the lifted period map. At a very general smooth
+$z\in Z$ the inverse image of the local orbit
+$\check D_H=H(\mathbb C)F(z)$ has germ $(Z,z)$ by the same
+local detecting equations as in the codimension inequality.
+Inside $\check D_G=G(\mathbb C)F(z)$ this smooth orbit has
+codimension $c=d(S)-d(Z)$. Let $A$ be any proper closed algebraic
+subset of $S$. Take a smooth local slice $L$ of dimension $c$
+through $z$ transverse to $Z$ and not contained in $A$. Such
+a general linear slice in local coordinates works by (3),
+avoiding containment in the tangent cone of $A$ when $z\in A$.
+
+In $L\times G(\mathbb C)$ near $(z,1)$ consider
+\[
+                I=\{(s,g):g^{-1}F(s)\in\check D_H\}.
+\]
+This is smooth of dimension $\dim G$, since the action in $g$
+is submersive onto $\check D_G$. Its projection to the group
+has isolated fiber germ at $(z,1)$. By the local finite mapping
+theorem it is finite and onto after shrinking representatives
+of the germs. The projection $I\to L$ is a submersion, so the
+part over $A\cap L$ has smaller dimension. Its image in the
+group is a proper analytic germ by finiteness.
+
+Rational elements are dense near the identity in $G(\mathbb R)$. Its
+subgroup of rational elements therefore has closure containing
+$G(\mathbb R)^\circ$, since this closure is an open subgroup.
+Indeed the unipotent radical has rational exponential coordinates.
+In a rational Levi subgroup, regular semisimple rational Lie
+elements span the Lie algebra by Zariski openness and lie in
+Lie algebras of rational maximal tori. For each such torus the
+norm from restriction of scalars over a splitting field has
+surjective differential at the identity and rational points
+dense near the identity in its source, an open of affine space.
+Multiply finitely many of these maps and the unipotent coordinates
+to obtain a submersion. The real group is a real form, so no
+proper complex analytic germ contains its neighborhood. We can
+therefore choose a rational $g$ avoiding the bad image. For any
+solution in these representatives the point $s$ lies outside
+$A$ and its group lies in $gHg^{-1}$. Indeed the rational
+detecting vectors for $H$, translated by $g$, still belong to
+$W_0\cap F^0$ there since $G$ preserves the weight filtration.
+As $H$ is proper, $s$ belongs to the Hodge locus. This proves
+(1).
+
+In the pure case choose a real $g$ also outside the branch
+values of the finite projection, a proper analytic subset in
+characteristic zero. Thus the projection is submersive at a
+solution. On the connected universal cover $\widetilde S$
+consider the real analytic incidence
+\[
+ \{(s,g)\in\widetilde S\times G(\mathbb R)^\circ:
+                      g^{-1}F(s)\in D_H\},
+\]
+where $D_H$ is the connected pure period domain through $F(z)$.
+Locally at the chosen solution this is the restriction to real
+$g$ of the complex incidence with the slice removed, since $D_H$
+is open in $\check D_H$. Hence its group projection is a
+submersion there. The incidence is smooth and projects
+submersively to $\widetilde S$ by transitivity of
+$G(\mathbb R)^\circ$ on $D_G$. The component through the
+solution projects onto all of $\widetilde S$. Indeed, along
+any path one can lift the path of flags under the real orbit
+map starting at the given $g$, keeping $g^{-1}F(s)$ constant.
+On this component the group projection is submersive on a dense
+open set by real analyticity. Over every nonempty open in
+$\widetilde S$ it thus hits a rational group element. This proves
+analytic density downstairs, and removing the proper closed
+atypical union retains density.
+\end{proof}
+
+\begin{corollary}\label{cor:typical-repair}
+A typical special subvariety implies the density conclusions of
+Theorem~\ref{thm:typical} if the period map is equidimensional
+over its image. It also suffices that at a smooth point of the
+period image the special image germ be a component of the
+intersection with its Hodge subdomain, of the expected dimension.
+\end{corollary}
+\begin{proof}
+In the first case the fibers on $Z$ have dimension at most
+$\dim S-r(S)$. Typicality gives $r(S)-r(Z)\ge d(S)-d(Z)$.
+Thus $\dim S-\dim Z\ge d(S)-d(Z)$ and the opposite inequality
+always holds for special $Z$.
+
+For the second assertion work locally at a general smooth point
+of the specified intersection component, in a lifted chart of
+the period image at neat level. Apply the same slice argument
+there, using its inclusion into $\check D_G$ in place of $F$.
+The slice has dimension $c$ because the intersection has codimension
+$c$ in the image. To meet any prescribed nonempty Zariski open
+of $S$, use the dominant algebraic factorization of the period
+map \cite[Theorem 3.29]{Khe}. The image of that open contains
+a dense algebraic open of the period image closure. Take its
+complement as the bad set in the slice argument. A resulting
+flag has a preimage in the prescribed open, and every preimage
+has smaller group, since changes of marking in the quotient are
+rational. This proves (1) and hence all the conclusions.
+\end{proof}
+
+\section{Isogenies and Griffiths groups}\label{sec:cycles}
+We write $\operatorname{Griff}^c(X)_{\mathbb Q}$ for the group of
+homologically trivial codimension-$c$ cycles on a smooth projective variety
+modulo algebraic equivalence, with rational coefficients. For an elliptic
+curve $E$ with origin $o$ we use the projector
+\[
+ \pi_1=\Delta_E-\{o\}\times E-E\times\{o\},\qquad
+ \Pi_E=\frac{1}{5!}\sum_{\sigma\in S_5}\operatorname{sgn}(\sigma)
+                  \,\sigma_*\circ\pi_1^{\otimes 5}.
+\]
+It is idempotent since $\pi_1$ is and its external fifth power commutes
+with permutations. The sign compensates for the odd cohomological degrees.
+Its realization on $H^5(E^5)$ is the projector onto
+$\operatorname{Sym}^5 H^1(E)$.
+
+\begin{theorem}\label{thm:cycles}
+The following assertions hold.
+\begin{enumerate}
+\item For $g\ge3$ and $m\ge1$ there is a proper closed subset
+$B_{g,m}\subset\mathcal M_g^m$ over $\mathbb C$ with this property.
+Given a tuple $(C_i)$ outside $B_{g,m}$ and any isogenies
+$f_i:J(C_i)\to A$ to a common abelian variety, the classes
+\[
+             (f_i)_*\big([C_i]-[-1]_*[C_i]\big)
+ \quad (1\le i\le m)
+\]
+are linearly independent in $\operatorname{Griff}^{g-1}(A)_{\mathbb Q}$.
+Here each curve is embedded by any choice of base point.
+The isogenies need not respect the polarizations.
+\item For every abelian threefold $A$ over an algebraically closed field
+of characteristic zero, $\operatorname{Griff}^2(A)_{\mathbb Q}$
+has infinite dimension.
+\item Over any such field, for every elliptic curve $E$,
+$\Pi_E\operatorname{Griff}^3(E^5)_{\mathbb Q}$ has infinite dimension.
+\end{enumerate}
+\end{theorem}
+
+For $m=1$ the first assertion implies non-density in the question of
+Laga and Shnidman \cite[\S1.5]{LagaSh}, even modulo algebraic equivalence.
+Kerr and Tayou \cite[Corollary~4.1]{KerrTayou} obtained countability
+of the torsion points of the Ceresa normal function on a dense open.
+The second assertion extends Nori's very general theorem to every
+abelian threefold, including those over $\overline{\mathbb Q}$.
+For earlier examples over $\overline{\mathbb Q}$ see
+\cite[Theorem~C and preceding discussion]{ShSw}.
+For the third assertion we use the family and a Betti nonvanishing
+theorem of Rudd \cite{RuddD,RuddE}. His Theorem~1.1 in \cite{RuddE}
+gives infinite rank for all but finitely many rational $j$-invariants.
+Our conclusion includes all CM curves.
+
+\subsection{Detection by extensions}
+For a polarizable rational Hodge structure $V$ of weight $-1$ set
+\[
+ J_{\mathbb Q}(V)=\operatorname{Ext}^1_{\mathrm{MHS}_{\mathbb Q}}
+       (\mathbb Q(0),V)=V_{\mathbb C}/(F^0V_{\mathbb C}+V_{\mathbb Q}).
+\]
+Let $L(V)$ be its largest Hodge substructure of types
+$(-1,0),(0,-1)$, the sum of all such substructures.
+Write $V^{\rm tr}=V/L(V)$. This construction is functorial,
+and on polarizable pure structures it commutes with passage to
+quotients by substructures of $L(V)$, by semisimplicity.
+
+For $V=H^{2c-1}(X,\mathbb Q)(c)$ the rational Abel--Jacobi map
+followed by projection to $J_{\mathbb Q}(V^{\rm tr})$ kills
+algebraically trivial cycles. Indeed such cycles are generated by
+differences of fibers of correspondences from smooth projective curves.
+A correspondence from a curve $D$ sends the Abel--Jacobi class of a
+degree-zero divisor through the Hodge map
+$H^1(D)(1)\to V$, with image in $L(V)$.
+This functoriality follows also by integrating over a bounding chain:
+the correspondence carries a path joining the two points to a chain
+bounding the difference of fibers, and integration pairs pushforward
+with pullback. We can likewise first project to a Hodge summand of $V$
+and then divide by its level-one part. We will detect independence in
+these quotients.
+
+We recall two facts about the variations used below.
+For a family of fiberwise homologically trivial algebraic cycles in a
+smooth projective family $f:X\to S$, on a dense smooth open we have an
+admissible extension of the unit by $R^{2c-1}f_*\mathbb Q(c)$
+representing the fiber Abel--Jacobi classes
+\cite[Proposition~9 and the following discussion]{ChAJ}.
+Indeed shrink so that the cohomologies for the complement of the
+support $Y$ and the support sequence are variations with base change.
+This follows by stratification and the geometric mixed Hodge module
+formalism. In localization the term following $R^{2c-1}f_*\mathbb Q(c)$
+is the corresponding cohomology of $X\setminus Y$. Its boundary
+maps onto the \emph{kernel} of the map from degree-$2c$ cohomology
+with supports to ambient cohomology. By semipurity the preceding
+support group vanishes, and in degree $2c$ the twisted support group
+is generated freely by the codimension-$c$ components of each fiber
+of the support. Indeed one can delete the singularities and pairwise
+intersections of these components, of codimension at least $c+1$,
+by the support sequence and induction on dimension, and then apply
+the Thom isomorphism on the remaining smooth strata.
+Pull back along the section of the kernel given by the cycle.
+The difference of a rational lift and a lift in $F^0$ computes
+the extension in $J_{\mathbb Q}(V)$. This is the localization
+description of the Deligne cycle class
+\cite[Theorem~7.11 and \S\S7.12--7.14]{EVAJ}, equivalent up to
+sign convention to integration over a bounding chain by
+\cite[Lemma~1.22]{JanAJ}.
+The construction has a lattice after clearing denominators and
+removing torsion. Projections used below are rational morphisms of
+variations and preserve admissibility, with the image lattice.
+
+On the underlying rational local systems the class of this extension
+is, up to sign, the first Leray component of the Betti cycle class in
+$H^1(S,R^{2c-1}f_*\mathbb Q(c))$
+\cite[proof of Theorem~89]{KerrP}. To see the identification, take
+a global relative singular cocycle for $(X,X\setminus Y)$
+representing the cycle. On contractible trivializing opens choose
+ambient primitives, which exist by fiberwise vanishing.
+On the complement of the support the primitives are closed and
+lift the support section by localization.
+Differences on overlaps are ambient cocycles, representing at once
+the extension cocycle and the first Leray class. This description is
+compatible with projection. Shrinking further preserves a nonzero
+extension class because the induced map of fundamental groups is
+surjective.
+
+We will use the following immediate consequence of
+Theorem~\ref{thm:all}. On any smooth irreducible base $S$ as there,
+\begin{equation}\label{eq:cycle-exception}
+      \{x\in S(\mathbb C):d(x)<e(S)\}
+      \quad\text{is contained in a proper closed subset of }S.
+\end{equation}
+Enlarge $x$ to an irreducible closed $Z$ of maximal dimension among
+those containing $x$ with $e(Z)\le d(x)$. This is a proper $e$-optimum.
+
+In fact for the applications here Theorem~\ref{thm:pg} already
+suffices. All the algebraic families, cycles and finite covers used
+to define our variations can be taken over $\overline{\mathbb Q}$.
+We may shrink the bases there, taking smooth projective
+compactifications with relative normal crossings boundary for the
+smooth open families. By localization as above, the joint variations
+are Hodge subquotients of sums of cohomologies of smooth families,
+including the open complements, with Tate twists. These larger
+systems admit path-geometric presentations with unit anchor
+\cite[Definition~6.7, p.~25 and Proposition~10.1]{OAI}.
+Indeed, on the generic fiber take an affine-space bundle with affine
+total space by Jouanolou's construction, multiplying by an affine
+space if necessary. Pullback preserves cohomology. Cut by general
+affine hyperplanes down to the desired cohomological degree, with
+injective restriction in that degree by affine Lefschetz.
+Spreading out the maps after shrinking gives the injections in
+all three realizations as in \cite[\S2.2]{Goel26}. Products use the
+direct sum of the pullbacks. Now use Lemma~\ref{lem:increment}
+for the Hodge subquotients. This alternative requires no arithmetic
+realization of a varying choice of isogenies or of the quotients
+$V^{\rm tr}$ at individual points. Moreover, one may take the
+exceptional set in \eqref{eq:cycle-exception} over
+$\overline{\mathbb Q}$ in these applications. Indeed every
+proper optimum for the subquotient is a proper optimum for
+the ambient list by Lemma~\ref{lem:increment}. The union of
+\emph{all} proper optima for that list is defined over
+$\overline{\mathbb Q}$ by Theorem~\ref{thm:pg}.
+
+Here is the group calculation used to apply \eqref{eq:cycle-exception}.
+Suppose the tuple consists of pure polarizable structures, including
+the Tate line, and extensions $E_i$ of the unit by pure weight $-1$
+structures $V_i$ built from the pure structures.
+The joint Mumford--Tate group surjects onto the pure group. The kernel
+acts by translations on lifts of $1$ in the $E_i$, hence embeds in
+$\bigoplus_i V_i$ as an additive subgroup. Its Lie algebra $N$ is
+a Hodge substructure by conjugation. By strictness on Lie algebras
+\cite[Lemma~6.2]{OAI}, its contribution to $d$ is
+$\dim N-\dim F^0 N_{\mathbb C}=\frac12\dim N$.
+If a surjective Hodge map $u:\bigoplus_i V_i\to W$ sends the tuple
+of extension classes to zero in $J_{\mathbb Q}(W)$, then
+$N\subseteq\ker u$. Indeed pull back the sum of extensions along
+the diagonal unit and push out by $u$. A rational Hodge splitting
+of the result is fixed by the joint group, so every translation
+vanishes after applying $u$. This reasoning only needs a Hodge
+morphism at the point in question.
+
+\subsection{The level-one summands of the primitive cube}
+For a principally polarized abelian variety $A$ of dimension $g\ge3$
+put $H=H^1(A,\mathbb Q)$, $V=(\bigwedge^3_{\rm prim}H)(2)$ and
+\[
+ a=\frac{g(g+1)}2,\qquad
+ b=\frac12\left(\binom{2g}{3}-2g\right),\qquad
+ l=\frac12\dim L(V).
+\]
+Thus $a$ is the dimension of Siegel space and $2b=\dim V$.
+Write $t$ for the flag-orbit dimension for $H$ at $A$.
+
+\begin{lemma}\label{lem:cycle-level}
+One has $b-l\ge\binom g3+(g-2)t$, in particular $b-l\ge t+1$.
+\end{lemma}
+\begin{proof}
+Undo the twist, write $B=H^{1,0}$, and identify $H^{0,1}=B^\vee$
+using the polarization. The $(3,0)$ and $(2,1)$ spaces of the
+primitive cube are respectively
+\[
+ P=\bigwedge^3 B,\qquad
+ K=\ker\left(\bigwedge^2B\otimes B^\vee\longrightarrow B\right),
+\]
+where the arrow is contraction. In particular $\dim K=(g-2)a$.
+The infinitesimal action on the cube gives a map
+\[
+        F:R\otimes P\longrightarrow K,\qquad
+        R=\operatorname{Sym}^2 B^\vee .
+\]
+Indeed $R$ is the $(-1,1)$ part of the symplectic Lie algebra,
+acting by sending $B$ to $B^\vee$ and killing $B^\vee$. Its action
+preserves primitivity. The map is nonzero, as seen by applying the
+square of the first dual basis vector to the first three basis
+vectors wedged together.
+
+Equip $B$ with a Hermitian metric and all spaces with induced
+metrics. The map $F$ is equivariant for the unitary group of $B$.
+Both $R$ and $K$ are irreducible: for $K$ replace $B^\vee$ by
+$\bigwedge^{g-1}B\otimes\det(B)^{-1}$ and use the exterior Pieri
+rule. The two partitions before the determinant twist are
+$(2,1^{g-1})$ and $(2,2,1^{g-3})$, the first giving the contraction
+quotient. Thus $FF^*=c\,\mathrm{Id}_K$ for some $c>0$.
+The partial trace of $F^*F$ over $P$ is scalar on $R$ and its
+trace is $c\dim K$.
+
+Let $T\subset R$ be the $(-1,1)$ part of the Mumford--Tate Lie
+algebra of $H$, of dimension $t$. For the orthogonal projection
+$p_T$ the operator $F(p_T\otimes 1)F^*$ lies between $0$ and
+$c\,\mathrm{Id}_K$ and has trace $c(\dim K)t/a$.
+Its image therefore has dimension at least $(g-2)t$.
+The Hodge complement of $L(V)$ in $V$ is stable under the
+Mumford--Tate group of $H$. Untwisted it contains $P$, hence its
+$(2,1)$ part contains $F(T\otimes P)$. Counting the two Hodge
+pieces on this side of the middle and using symmetry proves the claim.
+\end{proof}
+
+\subsection{Independence of transported Ceresa classes}
+Work on a connected full-level cover of $\mathcal M_g$, with level
+at least three. Use $H$ for the first cohomology of the universal
+curve and take $V$ as in Lemma~\ref{lem:cycle-level}.
+The Ceresa normal function gives an extension of the unit by $V$
+\cite[\S\S5--6]{Hain93}, \cite[\S4.1]{KerrTayou}. We explain both
+the quotient convention and the required geometric realization.
+
+The coefficient for the Abel--Jacobi class of one-cycles on $A$ is
+canonically $H_3(A,\mathbb Q)(-1)$ by duality, hence
+$\bigwedge^3 H_1(A,\mathbb Q)(-1)$. The polarization identifies
+this with $\bigwedge^3 H(2)$, whose quotient by the polarization
+copy of $H(1)$ identifies with $V$. This is the base-point independent
+quotient for the normal function \cite[\S6]{Hain93}.
+Alternatively one may work after taking a multisection of the universal
+curve, finite \'etale over a dense open. Use the difference of the two
+Abel images with respect to this section and apply the support
+construction above, followed by primitive projection. It gives
+the pullback of the same normal function. On the level of cycles
+translations preserve algebraic equivalence, so any choices of
+base points give the asserted classes.
+
+For monodromy, the pure image has finite index in the integral
+symplectic group. On the Torelli subgroup the translation map of the
+normal function is twice the Johnson homomorphism
+\cite[Proposition~6.3]{Hain93}, which spans the whole primitive
+quotient by \cite[Theorem~5.1]{Hain93}. Geometrically, sweeping the
+embedded curve around a Torelli loop gives the Johnson class
+\cite[Proposition~5.2]{Hain93}, and inversion acts by $-1$ on
+third homology. Passing to finite index and shrinking the base
+leave the connected algebraic monodromy unchanged.
+
+Let $S$ denote the resulting smooth base of dimension $3g-3$.
+On $S^m$ take the joint variation of the $m$ copies of $H$, their
+Ceresa extensions and a Tate line. Connected monodromy is contained
+in the generic Mumford--Tate group \cite[Lemma~6.3]{OAI}.
+The independent factors of the fundamental group give all $m$
+symplectic groups and all $m$ translation spaces. The matching
+upper bounds follow from the polarizations and the extension diagrams.
+Consequently
+\[
+ d(S^m)=m(a+b),\qquad e(S^m)=m(a+b-3g+3)\ge mb.
+\]
+Here $a-3g+3=(g-2)(g-3)/2$.
+
+Consider a tuple $x$ admitting isogenies as in the theorem.
+The induced rational Hodge isomorphisms identify all first homologies.
+Hence the pure group acts diagonally and its flag dimension is $t$
+for the first Jacobian. Although the isogenies can change the
+polarizations, the quotient
+\[
+             W=\left(\bigwedge^3 H_1(A,\mathbb Q)(-1)\right)^{\rm tr}
+\]
+is intrinsic. Every polarization copy removed above is of level
+one, so each $V_i$ surjects onto $W$ by the corresponding pushforward
+and $\dim W=2(b-l)$, using $l$ from the first Jacobian.
+The projected Abel--Jacobi classes of the pushed cycles are the
+images in $J_{\mathbb Q}(W)$ of the $m$ extension classes.
+
+A dependence gives a surjection $\bigoplus_i V_i\to W$ annihilating
+the tuple of extensions, by taking a linear combination of these
+surjections with at least one nonzero coefficient. Thus
+\[
+ d(x)\le t+mb-(b-l)\le mb-1<e(S^m)
+\]
+by Lemma~\ref{lem:cycle-level}. Equation~\eqref{eq:cycle-exception}
+gives one exceptional set for all these choices. The map
+$S^m\to\mathcal M_g^m$ is finite surjective over a dense open after
+shrinking. The closure of the image of the exceptional set, together
+with the complement of that open, is proper by dimension. All these images and closures may be taken over the algebraic
+numbers by the preceding observation. This proves the first
+assertion, with independence already in $J_{\mathbb Q}(W)$.
+
+\subsection{Every abelian threefold}
+First suppose $A$ is principally polarized over $\mathbb C$.
+Fix a prime $p$. Its polarized isogeny class using only isogenies
+of $p$-power degree is dense in $\mathcal A_3$. Indeed
+$\operatorname{Sp}_6(\mathbb Z[1/p])$ is dense in
+$\operatorname{Sp}_6(\mathbb R)$: the closure contains all real
+one-parameter root groups, which generate the real symplectic group.
+Act on a lift to Siegel space. Multiplying each rational matrix
+or its inverse by a large power of $p$ clears denominators and
+gives an isogeny to $A$ with polarization multiplier a power of $p$.
+
+By Torelli and equality of dimensions the genus-three Torelli map is
+dominant. The image of every nonempty open contains a nonempty
+open, so the curves admitting such isogenies are Zariski dense
+in $\mathcal M_3$. Their $m$-fold product is dense for every $m$.
+Choose a tuple outside $B_{3,m}$. This gives arbitrarily many
+independent classes. Here $W$ is the unique simple level-three
+summand up to isomorphism: each such summand uses a nonzero part
+of the one-dimensional $(3,0)$ space before twisting. No algebraic
+projector onto $W$ is needed.
+
+Any abelian threefold is isogenous to a principally polarized one
+by quotienting by a maximal isotropic subgroup of a polarization
+kernel. Compose the isogenies with a fixed isogeny back to the
+original threefold. The first assertion applies to these composites
+as well.
+
+\subsection{The symmetric fifth}
+We spell out the input from the Fano surfaces of Rudd. On
+$U=\mathbb P^1\setminus\{0,\infty,5,-27\}$ over $\mathbb Q$
+there is an elliptic scheme $R$ with
+\[
+                  j(R_t)=(t+27)(t+3)^3/t .
+\]
+Use the smooth projective family of surfaces $D\to U$ obtained
+from the two markings $s^2=t$, and the two maps
+$h_1,h_2:D\to R^5$ with $h_2=[-1]\circ h_1$ of
+\cite[\S3.1, Proposition~4.2 and the subsequent construction]{RuddE}.
+Here and below $R^5$ means a fiber power. Put
+\[
+         Z=\tfrac12(h_{1*}[D]-h_{2*}[D]),\qquad
+         V=\operatorname{Sym}^5 R^1 f_*\mathbb Q(3),
+          \quad f:R\longrightarrow U.
+\]
+The fibers of $Z$ are homologically trivial since inversion acts
+trivially in degree six. Project the Abel--Jacobi extension of $Z$
+to $V$ by $\Pi_R$, working on a dense open as needed. Its underlying
+extension class is nonzero. Indeed the projected first Leray class
+is exactly the rationalization of $\eta$ in
+\cite[Definition~5.3]{RuddE}. The operator $P$ there and $\Pi_R$
+agree on fiber cohomology in degree five: both first select the
+five $H^1$ factors, then apply the signed permutation average
+\cite[\S5.2]{RuddE}, \cite[(1) and Lemma~B.8]{RuddD}.
+This is all that is needed on the Leray graded piece.
+By \cite[Theorem~5.5]{RuddE}, $\eta$ is nonzero in a free
+$\mathbb Z[1/30]$-module. This input uses the computer-assisted
+nonvanishing at $23$ of \cite[Theorem~C.1 and Corollary~C.2]{RuddD}
+via \cite[Propositions~4.11 and 5.4]{RuddE}. The restrictions on
+the target $j$ in \cite[Theorem~1.1]{RuddE} do not enter this
+family statement.
+
+The nonconstant $j$ gives connected algebraic monodromy
+$\operatorname{SL}_2$ on first cohomology. Indeed after finite
+level the map to a modular curve is dominant and generically
+finite, hence has finite-index image on fundamental groups.
+The rank-six coefficient $V$ is irreducible under this group.
+The kernel of the connected joint monodromy on first cohomology
+is a translation subspace of $V$. If it vanished, the connected
+monodromy would be reductive and the extension of local systems
+would split after passing to finite index. Restriction on rational
+first cohomology is injective by transfer, contradicting the
+nonvanishing above. Hence the full translation group occurs.
+
+Write $U'$ for our dense smooth open. On $(U')^m$ take the joint
+variation as before, now with the elliptic first cohomologies,
+these extensions and the Tate line. Thus $d((U')^m)=4m$ and
+$e((U')^m)=3m$. For a tuple of elliptic curves isogenous to one
+elliptic curve $E$ put
+\[
+       V_E=\operatorname{Sym}^5 H^1(E,\mathbb Q)(3),
+       \qquad W=V_E^{\rm tr}.
+\]
+Again the pure group is diagonal. In the non-CM case its flag
+dimension is one and $W=V_E$ by irreducibility under
+$\operatorname{SL}_2$. In the CM case its flag dimension is zero,
+and $\dim W\ge2$ from the extreme Hodge types. Here we used the
+usual elliptic dichotomy: the connected Hodge group in
+$\operatorname{SL}_2$ is reductive and contains the Hodge circle,
+so is either $\operatorname{SL}_2$ or a torus, the latter precisely
+when the rational Hodge endomorphisms contain an imaginary quadratic
+field.
+
+For each isogeny $f_i:R_{t_i}\to E$ transport the cycle
+$\Pi_{R_{t_i}}Z_{t_i}$ by $(f_i^{\times5})_*$ and apply $\Pi_E$.
+On the symmetric fifth coefficient the resulting map is an
+isomorphism, since the isogeny acts invertibly on rational first
+cohomology and the product pushforward commutes with permutations
+and respects the K\"unneth summands. A relation in $J_{\mathbb Q}(W)$
+would therefore give
+\[
+ d(x)\le
+ \begin{cases}
+     1+3m-3 &\text{in the non-CM case},\\
+     3m-1 &\text{in the CM case}.
+ \end{cases}
+\]
+Both are less than $3m$. By \eqref{eq:cycle-exception} all such
+tuples lie in a proper closed subset. For fixed $E$, parameters with
+$R_t$ isogenous to $E$ are dense in $U'$ by the same symplectic
+orbit argument in dimension one and dominance of $j$. Their powers
+therefore give arbitrarily many independent projected cycles.
+
+\subsection{Fields of definition}
+For the last two assertions descend the target and polarization
+to a finitely generated subfield $K$ of the given algebraically
+closed field $k$, take its algebraic closure $\overline K$ in $k$,
+and embed $\overline K$ in $\mathbb C$. The isogenies used above
+can be taken over $\overline K$. Indeed finite subgroups are
+defined there, so the quotients of the target and the inverse
+isogenies up to multiplication are defined there as well.
+In the threefold construction the polarized sources descend by the
+polarized isogenies, and the curves descend by quasi-finiteness of
+Torelli. Polarized identifications descend since their isomorphism
+schemes are finite. We can choose base points over $\overline K$.
+In the fifth-power construction the parameters descend by the
+nonconstant rational formula for $j$, and the cycles are defined
+over $\overline K$ by construction. Isomorphisms of elliptic curves
+preserving the origins descend as well.
+
+Any relation modulo algebraic equivalence after extension to $k$
+would be witnessed by finitely many cycles, families and rational
+equivalences over a finitely generated extension of $\overline K$.
+Embedding this field in $\mathbb C$ over $\overline K$ contradicts
+the independence just proved. This completes the proof of
+Theorem~\ref{thm:cycles}.
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{1pt}
+
+\bibitem{AG}
+\emph{A conditional approach to Zilber--Pink for integral variations of pure Hodge structure},
+18 December 2026,
+\href{https://github.com/agerko1729/zilber-pink/tree/dc0ebbe554a5ba8391db32e6bbbff91129b6cbc5}{repository, revision dc0ebbe}.
+
+\bibitem{Andre}
+Y.~Andr\'e,
+\emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part},
+Compositio Math.\ \textbf{82} (1992), 1--24.
+
+\bibitem{BBT}
+B.~Bakker, Y.~Brunebarbe and J.~Tsimerman,
+\emph{Quasi-projectivity of images of mixed period maps},
+J.~Reine Angew.\ Math.\ \textbf{804} (2023), 197--219.
+
+\bibitem{BKU}
+G.~Baldi, B.~Klingler and E.~Ullmo,
+\emph{On the distribution of the Hodge locus},
+Invent.\ Math.\ \textbf{235} (2024), 441--487,
+\href{https://arxiv.org/abs/2107.08838v4}{arXiv:2107.08838v4}.
+
+\bibitem{BPS}
+P.~Brosnan, G.~Pearlstein and C.~Schnell,
+\emph{The locus of Hodge classes in an admissible variation of mixed Hodge structure},
+C.~R.~Math.\ Acad.\ Sci.\ Paris \textbf{348} (2010), 657--660.
+
+\bibitem{ChAJ}
+F.~Charles,
+\emph{On the zero locus of normal functions and the \'etale Abel--Jacobi map},
+Int.\ Math.\ Res.\ Not.\ (2010),
+\href{https://doi.org/10.1093/imrn/rnp184}{doi:10.1093/imrn/rnp184}.
+
+\bibitem{EK}
+H.~Esnault and M.~Kerz,
+\emph{A non-abelian version of Deligne's fixed part theorem},
+\href{https://arxiv.org/abs/2408.13910v5}{arXiv:2408.13910v5}.
+
+\bibitem{EVAJ}
+H.~Esnault and E.~Viehweg,
+\emph{Deligne--Beilinson cohomology},
+in \emph{Beilinson's Conjectures on Special Values of $L$-Functions},
+Perspect.\ Math.\ \textbf{4} (1988), 43--91.
+
+\bibitem{Goel26}
+D.~Goel,
+\emph{The Strong Zilber--Pink Conjecture Proven for Geometric Variations of Hodge Structure},
+Zenodo, 20 December 2026,
+\href{https://doi.org/10.5281/zenodo.25438044}{doi:10.5281/zenodo.25438044}.
+
+\bibitem{Gray}
+J.~Gray,
+\emph{Zilber--Pink for geometric Hodge loci, level-three algebraicity, the Mumford--Tate period conjecture, and polynomial mixed bounds},
+18 December 2026,
+\href{https://github.com/eidetic-arithmetic/zilber-pink-for-hodge-loci-and-mumford-tate-periods/tree/d3b85918c1bcb8bd3206db0668153813cd5ba647}{revision d3b85918}.
+
+\bibitem{GHSiegel}
+S.~Grushevsky and K.~Hulek,
+\emph{Geometry of theta divisors --- a survey},
+\href{https://arxiv.org/abs/1204.2734v2}{arXiv:1204.2734v2}, 2013.
+
+\bibitem{Hain93}
+R.~M.~Hain,
+\emph{Completions of mapping class groups and the cycle $C-C^-$},
+Contemp.\ Math.\ \textbf{150} (1993), 75--105,
+\href{https://arxiv.org/abs/alg-geom/9207001}{arXiv:alg-geom/9207001}.
+
+\bibitem{JanAJ}
+U.~Jannsen,
+\emph{Deligne homology, Hodge-$\mathcal D$-conjecture, and motives},
+in \emph{Beilinson's Conjectures on Special Values of $L$-Functions},
+Perspect.\ Math.\ \textbf{4} (1988), 305--372.
+
+\bibitem{KerrP}
+M.~Kerr and G.~Pearlstein,
+\emph{An exponential history of functions with logarithmic growth},
+in \emph{Topology of Stratified Spaces},
+\href{https://library.slmath.org/books/Book58/files/41kerr.pdf}{MSRI Publications \textbf{58}} (2011).
+
+\bibitem{KerrTayou}
+M.~Kerr and S.~Tayou,
+\emph{On the torsion locus of the Ceresa normal function},
+J.~Inst.\ Math.\ Jussieu \textbf{25} (2026), 1977--1995,
+\href{https://arxiv.org/abs/2406.19366v2}{arXiv:2406.19366v2}.
+
+\bibitem{Khe}
+N.~Khelifa,
+\emph{On the distribution of mixed Hodge loci},
+\href{https://arxiv.org/abs/2603.20272v2}{arXiv:2603.20272v2}.
+
+\bibitem{LagaSh}
+J.~Laga and A.~Shnidman,
+\emph{Ceresa cycles of bielliptic Picard curves},
+\href{https://arxiv.org/abs/2312.12965}{arXiv:2312.12965}.
+
+\bibitem{Lan}
+A.~Landesman,
+\emph{Invariance of the tame fundamental group under base change between algebraically closed fields},
+\href{https://arxiv.org/abs/2005.09690v3}{arXiv:2005.09690v3}.
+
+\bibitem{LL}
+C.~D.~Long and A.-A.~Le Blanc,
+\emph{A relative Grothendieck--Andr\'e period theorem for arbitrary mixed Nori motives},
+\href{https://hexagonmath.org/pdf/2612.01663v1}{Hexagon 2612.01663v1}, December 2026.
+
+\bibitem{ADC}
+OpenAI,
+\emph{Adelic comparison for tensors and Hodge filtrations},
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{11 December 2026}.
+
+\bibitem{OAI}
+OpenAI,
+\emph{Effective Zilber--Pink for mixed Shimura varieties},
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026}{11 December 2026}.
+
+\bibitem{MAP}
+OpenAI,
+\emph{Monodromy and algebraic relations among periods},
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}{11 December 2026}.
+
+\bibitem{RuddD}
+T.~Rudd,
+\emph{Infinite-dimensional symmetric-fifth Griffiths groups for almost all elliptic curves over $\mathbb Q$},
+December 2026,
+\href{https://tavisrudd.github.io/sym5-griffiths-density/sym5_griffiths_density.pdf}{preprint}.
+
+\bibitem{RuddE}
+T.~Rudd,
+\emph{Infinite-dimensional symmetric-fifth Griffiths groups for all but finitely many rational $j$-invariants},
+December 2026,
+\href{https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf}{preprint}.
+
+\bibitem{Saito}
+M.~Saito,
+\emph{Mixed Hodge modules},
+Publ.\ Res.\ Inst.\ Math.\ Sci.\ \textbf{26} (1990), 221--333.
+
+\bibitem{ShSw}
+A.~Shnidman and N.~Sweeting,
+\emph{Nonvanishing of modified diagonal classes via semistable reduction},
+\href{https://arxiv.org/abs/2612.00336}{arXiv:2612.00336}.
+
+\end{thebibliography}
+\end{document}
