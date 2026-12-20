@@ -20,3 +20,15 @@ For every admissible graded-polarizable integral variation of mixed Hodge struct
 ## Rights
 
 All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 09:31:14 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 09:31 UTC`)
+
+The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->

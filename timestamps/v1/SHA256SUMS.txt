@@ -1,0 +1,2 @@
+de044948eacaa2736c8b0f35c991743b49255f15956722bdafcc9e771c2e9d18  SHA256SUMS
+b9abfc42296a4d419ac30ade1a475a2039cb8b3463152555c43a1d37b75a0923  mixed_hodge_zilber_pink_conjecture_v1.pdf
