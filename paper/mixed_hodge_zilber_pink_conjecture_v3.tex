@@ -26,26 +26,33 @@
 \subjclass[2020]{Primary 14C30, 14D07; Secondary 14C25, 32G20}
 \keywords{Zilber--Pink conjecture, mixed Hodge locus, variations of mixed Hodge structure, Mumford--Tate group, typical intersections, Ceresa cycle, Griffiths group}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25445789}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25445789}{December 20, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/POSZE.ZJPBV}{mathpreprints.org/POSZE.ZJPBV}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-For every admissible graded-polarizable integral variation of mixed Hodge structure on a smooth complex quasi-projective variety, we prove that the atypical Hodge locus is a finite union of special subvarieties, imposing no restriction on geometric origin or period dimension. The proof builds on recent finite-precision comparison theorems and the arithmetic realization of moving adjoint systems. Given a valid finite comparison record for a path-geometric system, we compute all optima for flag-orbit dimension minus base dimension on algebraic inputs and bound their total degree recursively for arbitrary complex inputs. We also construct a counterexample to the implication from nonempty typical locus to density under the published period-dimension test, even in weight one for an abelian scheme on a smooth projective surface, and prove a necessary and sufficient criterion for density using codimension on the base. Finally, in every genus at least three and every power of curve moduli, outside a proper closed subset the Ceresa cycles transported by arbitrary isogenies to a common abelian variety are rationally independent modulo algebraic equivalence. Over every algebraically closed field of characteristic zero, the Griffiths group of one-cycles on every abelian threefold and the symmetric fifth summand of the Griffiths group of codimension-three cycles on the fifth power of every elliptic curve have infinite rank. Key deductions and supporting results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+For every admissible graded-polarizable integral variation of mixed Hodge structure on a smooth complex quasi-projective variety, we prove that the atypical Hodge locus is a finite union of special subvarieties, imposing no restriction on geometric origin or period dimension. The proof builds on recent finite-precision comparison theorems and the arithmetic realization of moving adjoint systems. Given a valid finite comparison record for a path-geometric system, we compute all optima for flag-orbit dimension minus base dimension on algebraic inputs and bound their total degree recursively for arbitrary complex inputs. We also construct a counterexample to the implication from nonempty typical locus to density under the published period-dimension test, even in weight one for an abelian scheme on a smooth projective surface, and prove a necessary and sufficient criterion for density using codimension on the base. Finally, in every genus at least three and every power of curve moduli, outside a proper closed subset the Ceresa cycles transported by arbitrary isogenies to a common abelian variety are rationally independent modulo algebraic equivalence. Over every algebraically closed field of characteristic zero, the Griffiths group of one-cycles on every abelian threefold and the symmetric fifth summand of the Griffiths group of codimension-three cycles on the fifth power of every elliptic curve have infinite rank.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+{\renewcommand{\footnotesize}{\fontsize{6.6}{7.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20, 09:38 UTC} --- v1 (Zenodo / DataCite DOI \& GitHub): Registered \href{https://doi.org/10.5281/zenodo.25445789}{doi:10.5281/zenodo.25445789} (latest version at \href{https://doi.org/10.5281/zenodo.25445788}{doi:10.5281/zenodo.25445788}); full PDF and \LaTeX{} source at \url{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v1}
-\item \textbf{2026-12-20} --- v2 (Zenodo / DataCite DOI \& GitHub, Lean 4 formalization added; mathematics unchanged): Registered \href{https://doi.org/10.5281/zenodo.25450013}{doi:10.5281/zenodo.25450013}; full PDF, \LaTeX{} source, and Lean 4 formalization at \url{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2}
+\item \textbf{2026-12-20, 09:38 UTC} --- This paper, v1: \href{https://doi.org/10.5281/zenodo.25445789}{doi:10.5281/zenodo.25445789} (latest \href{https://doi.org/10.5281/zenodo.25445788}{25445788}) $\cdot$ \href{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 12:52 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25450013}{doi:10.5281/zenodo.25450013} $\cdot$ \href{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 05:28 UTC} --- K.~He and W.~Jian, \href{https://hexagonmath.org/2612.05830v1}{Hexagon 2612.05830v1} (cites~v2)
+\item \textbf{\detokenize{2026-12-24, 04:24} UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25587541}{doi:10.5281/zenodo.\detokenize{25587541}} $\cdot$ \href{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{We verify key steps in the counting, density and cycle arguments in Lean~4, with some geometric steps supplied as assumptions (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2/lean}). Details: 38 mapped declarations represent all 16 numbered results and Section~1.2, comprising 8 direct Mathlib proofs (Section~1.2 irrational-parameter $2\times 2$ matrix calculation; Proposition~3.2 punctual purity and centralizer cancellation; Theorem~7.1 general Hermitian Jordan triple-product hyperplane obstruction for $g\ge 3$ and blowup table; Section~8 symmetric-fifth projector idempotence and Lemma~8.2 binomial identity and eigenvalue trace-rank bound), 29 conditional deductions from explicit hypothesis structures covering every main theorem, lemma, proposition, and corollary (comparison validity, ranking, candidate completeness and degree budgets, matched anchors, open pieces, blowup and local-incidence geometry, and cycle and field identifications remain explicit inputs, including steps of this paper; Theorem~5.2 makes no computability claim, and Rudd's cited calculation at $23$ enters via the assumed family nonvanishing with no local computer premise), and 1 abstract nonemptiness witness across 14 clauses (attesting formal consistency, not geometric realization).}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2/lean} (checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32). 9 of 38 checked statements are proved unconditionally (8 direct Mathlib proofs covering the Section~1.2 irrational-parameter $2\times 2$ matrix calculation, Proposition~3.2 punctual purity and centralizer cancellation, Theorem~7.1 general Hermitian Jordan triple-product hyperplane obstruction for $g\ge 3$ and blowup table, Section~8 symmetric-fifth projector idempotence, and Lemma~8.2 binomial identity and eigenvalue trace-rank bound, plus 1 abstract nonemptiness witness across 14 clauses attesting formal interface consistency rather than geometric realization), and 29 (covering Section~1.2 and all 16 numbered theorems, lemmas, propositions, and corollaries) are proved from explicit hypothesis structures passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Comparison validity, ranking, candidate completeness and degree budgets, matched anchors, open pieces, blowup and local-incidence geometry, cycle and field identifications, and Rudd's cited nonvanishing at $23$ remain explicit inputs including steps of this paper (Theorem~5.2 makes no computability claim), and the geometric and arithmetic proofs of the main theorems are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 An extra Hodge tensor constrains the period map. There are
@@ -212,6 +219,10 @@ an argument on powers. This last step allows constants having
 no specified arithmetic model. The density assertion of
 \cite[Theorem B(4)]{Gray} is discussed separately in
 Section~\ref{sec:blowup}.
+
+\begin{remark}[Chronology and subsequent work]
+This paper appeared publicly on Zenodo on December 20, 2026 (see Footnote~1 for the public UTC chronology), before the December 22 preprint of He and Jian~\cite{HJ}, which cites our second version. Since its first version, this paper proves the full conjecture without assuming geometric origin, disproves the published density test and establishes new infinite-rank cycle theorems. He and Jian~\cite{HJ} stay in the geometric case, where they add explicit polynomial arithmetic bounds and a reverse-defect finiteness theorem. Specifically, Theorems~\ref{thm:all} and~\ref{thm:finite} of the present paper establish uniform complex degree bounds and finiteness of the atypical Hodge locus---including zero-period-dimensional components and singular period images---for arbitrary admissible graded-polarizable integral variations of mixed Hodge structure via moving adjoint systems and relative cohomology of two-pointed curves, without assuming geometric origin or pointwise affine realization (left as Open Problem~8.3 in~\cite{HJ}); Theorem~\ref{thm:pg} supplies an algorithm listing all optima on algebraic inputs given a valid comparison record (compare Open Problem~8.2 in~\cite{HJ}); Theorems~\ref{thm:blowup} and~\ref{thm:typical} construct a weight-one counterexample to the published period-dimension density test and prove a base-codimension criterion for density (not treated in~\cite{HJ}); and Theorem~\ref{thm:cycles} derives rational independence of transported Ceresa cycles and infinite-rank Griffiths group theorems. He and Jian~\cite{HJ} treat variations of geometric origin (and pointwise affine realizations) directly via nearby cycles and finite algebraic stratification, and in that setting also establish explicit polynomial arithmetic complexity and total-degree bounds in the input budget~\cite[Theorem~1.2]{HJ}, linear coordinate and polynomial degree bounds for marked integral mixed Hodge class graphs~\cite[Theorem~1.3]{HJ}, and finiteness for the reverse defect inequality $\delta(Z)>\delta(S)$~\cite[Theorem~1.1(3)]{HJ}.
+\end{remark}
 
 \section{Optimal subvarieties for arithmetic mixed periods}
 \label{sec:arithpg}
@@ -1914,7 +1925,7 @@ Theorem~\ref{thm:cycles}.
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -1985,6 +1996,11 @@ R.~M.~Hain,
 \emph{Completions of mapping class groups and the cycle $C-C^-$},
 Contemp.\ Math.\ \textbf{150} (1993), 75--105,
 \href{https://arxiv.org/abs/alg-geom/9207001}{arXiv:alg-geom/9207001}.
+
+\bibitem{HJ}
+K.~He and W.~Jian,
+\emph{The strong Zilber--Pink conjecture for geometric variations of mixed Hodge structure},
+\href{https://hexagonmath.org/2612.05830v1}{Hexagon 2612.05830v1}, 22 December 2026.
 
 \bibitem{JanAJ}
 U.~Jannsen,
