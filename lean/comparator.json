@@ -1,0 +1,27 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MixedHodgeZP.thm1_pg_descent_computable_and_degree_bound",
+    "MixedHodgeZP.thm2_all_optima_finiteness_and_degree_bound",
+    "MixedHodgeZP.flagOrbitDim_gsp_values",
+    "MixedHodgeZP.exists_unitary_congruence_diagonal",
+    "MixedHodgeZP.jordan_triple_no_hyperplane",
+    "MixedHodgeZP.sp_proper_hodge_subalgebra_codim_ge_two",
+    "MixedHodgeZP.subdirect_product_eq_top_of_simple_noniso",
+    "MixedHodgeZP.sp_noniso_of_ne",
+    "MixedHodgeZP.thm5_pure_analytic_dense",
+    "MixedHodgeZP.lemma_8_1_cycle_level",
+    "MixedHodgeZP.eq_cycle_exception_on_variety",
+    "MixedHodgeZP.thm6_part1_ceresa_independence",
+    "MixedHodgeZP.thm6_part2_abelian_threefold_griffiths",
+    "MixedHodgeZP.thm6_part3_elliptic_sym5_griffiths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

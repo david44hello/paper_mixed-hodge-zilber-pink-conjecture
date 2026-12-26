@@ -1,0 +1,241 @@
+version: v0.4
+project:
+  name: >-
+    The Mixed Hodge Zilber-Pink Conjecture Proven, Disproving a Published Density Test
+  description: >-
+    Partial Lean 4 formalization of the paper on the mixed Hodge Zilber-Pink conjecture, typical
+    intersections, and Griffiths groups. Fourteen pure-Mathlib theorems are compared in
+    RegistryChallenge.lean: six algebraic and Lie-theoretic theorems underlying Theorem 7.1
+    (Siegel flag-orbit dimensions 1, 3, 6, 10; Takagi unitary-congruence diagonalization;
+    Hermitian Jordan triple hyperplane obstruction for g >= 3; codimension >= 2 for proper
+    conjugate-stable Lie subalgebras of sp_{2g}(C); simple Lie subdirect product lemma;
+    non-isomorphism of sp_{2g}), plus conditional deductions for Theorem 2.2, Theorem 5.2, the
+    abstract topological density core of Theorem 7.2, the trace-rank and binomial deduction of
+    Lemma 8.2, the Section 8.1 cycle-exception locus, and all three parts of Theorem 8.1.
+    Additional modules built on a vendored 43-file Apache-2.0 subset of Tau Ceti prove Section 1.2's
+    rank-2 irrational and non-R-split mixed Hodge structure counterexamples and conditional
+    deductions for Theorem 6.3, the full Theorem 7.1 blowup surface counterexample, Theorem 7.2,
+    and Corollary 7.3.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AG]
+  msc2020: [14C30, 14D07, 14G35, 32G20]
+sources:
+- title: "The Mixed Hodge Zilber-Pink Conjecture Proven, Disproving a Published Density Test"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25445788
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25445788
+  relationship: formalizes
+  note: >-
+    Preprint, version 3 (doi:10.5281/zenodo.25587541). Covers Section 1.2, Lemmas 2.1, 3.1, 5.1,
+    6.1, 6.2, and 8.2, Propositions 3.2 and 4.2, Theorems 2.2, 5.2, 6.3, 7.1, 7.2, and 8.1, and
+    Corollary 7.3.
+- title: "Mumford-Tate groups of mixed Hodge structures and the theorem of the fixed part"
+  authors: [Yves Andre]
+  id: "Compositio Math. 82 (1992), 1-24"
+  type: paper
+  relationship: other
+  note: >-
+    Tannakian Mumford-Tate group framework for graded-polarizable mixed Hodge structures used in
+    Section 1.2 and MixedHodgeZP/MumfordTate.lean.
+- title: "Quasi-projectivity of images of mixed period maps"
+  authors: [Benjamin Bakker, Yohan Brunebarbe, Jacob Tsimerman]
+  id: "J. Reine Angew. Math. 804 (2023), 197-219"
+  type: paper
+  relationship: other
+  note: >-
+    Algebraic factorization of mixed period maps and algebraicity of Hodge loci encoded in
+    PeriodMapPrintedInputs and Theorem 7.2 hypotheses.
+- title: "The locus of Hodge classes in an admissible variation of mixed Hodge structure"
+  authors: [Patrick Brosnan, Gregory Pearlstein, Christian Schnell]
+  id: "C. R. Math. Acad. Sci. Paris 348 (2010), 657-660"
+  type: paper
+  relationship: other
+  note: >-
+    Local Hodge-locus detecting equations and algebraicity encoded in PeriodMapPrintedInputs and
+    PGPrintedInputs.
+- title: "On the distribution of the Hodge locus"
+  authors: [Gregorio Baldi, Bruno Klingler, Emmanuel Ullmo]
+  id: "arXiv:2107.08838v4"
+  type: paper
+  location: https://arxiv.org/abs/2107.08838v4
+  relationship: other
+  note: >-
+    Invent. Math. 235 (2024), 441-487. Source of the pure density test and typical/atypical
+    decomposition examined in Sections 6 and 7.
+- title: "On the distribution of mixed Hodge loci"
+  authors: [Nils Khelifa]
+  id: "arXiv:2603.20272v2"
+  type: paper
+  location: https://arxiv.org/abs/2603.20272v2
+  relationship: other
+  note: >-
+    Strict special subvarieties and mixed period-map factorization encoded in PeriodMapPrintedInputs.
+- title: "Effective Zilber-Pink for mixed Shimura varieties"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026"
+  type: paper
+  location: https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026
+  relationship: other
+  note: >-
+    Path-geometric differential rank data, local conjugacy of Deligne cocharacters, and k-candidate
+    enumeration encoded in PGPrintedInputs and PeriodMapPrintedInputs.
+- title: "Completions of mapping class groups and the cycle C - C^-"
+  authors: [Richard M. Hain]
+  id: "arXiv:alg-geom/9207001"
+  type: paper
+  location: https://arxiv.org/abs/alg-geom/9207001
+  relationship: other
+  note: >-
+    Contemp. Math. 150 (1993), 75-105. Generic flag-orbit dimension of the Ceresa normal-function
+    variation encoded in CeresaFamilyInputs.
+- title: "On the torsion locus of the Ceresa normal function"
+  authors: [Matt Kerr, Salim Tayou]
+  id: "arXiv:2406.19366v2"
+  type: paper
+  location: https://arxiv.org/abs/2406.19366v2
+  relationship: other
+  note: >-
+    J. Inst. Math. Jussieu 25 (2026), 1977-1995. Ceresa normal-function variation framework encoded
+    in CeresaFamilyInputs.
+- title: "Infinite-dimensional symmetric-fifth Griffiths groups for all but finitely many rational j-invariants"
+  authors: [Tavis Rudd]
+  id: "https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf"
+  type: paper
+  location: https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf
+  relationship: other
+  note: >-
+    December 2026 preprint. Elliptic symmetric-fifth family Betti nonvanishing and generic
+    flag-orbit dimension encoded in RuddSym5FamilyInputs.
+related_formalizations:
+- id: "https://github.com/TauCetiProject/TauCeti"
+  relationship: builds_on
+  note: >-
+    Vendored 43-file Apache-2.0 Hodge-theory subset from commit
+    040e460d13a512f97280ca701265d75f71114490 under lean/TauCeti/, providing mixed Hodge
+    structures, Deligne splittings, base-change maps, and polarizations.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    The Mixed Hodge Zilber-Pink Conjecture Proven, Disproving a Published Density Test
+  abstract: >-
+    Partial Lean 4 formalization of the paper on the mixed Hodge Zilber-Pink conjecture, typical
+    intersections, and Griffiths groups. Fourteen pure-Mathlib theorems are compared in
+    RegistryChallenge.lean covering the symplectic, Takagi, and Jordan-triple obstructions of
+    Theorem 7.1 together with conditional deductions for Theorems 2.2, 5.2, 7.2, 8.1, and Lemma 8.2;
+    additional modules built on a vendored 43-file Apache-2.0 subset of Tau Ceti prove Section 1.2's
+    rank-2 mixed Hodge structure counterexamples and conditional deductions for Theorem 6.3, the full
+    Theorem 7.1 blowup counterexample, Theorem 7.2, and Corollary 7.3.
+status:
+  completeness: partial
+  scope: >-
+    Partial formalization. Six of the fourteen compared theorems in RegistryChallenge.lean are proved
+    directly from Mathlib (Siegel flag-orbit dimensions, Takagi diagonalization, Hermitian Jordan
+    triple hyperplane obstruction, symplectic codimension >= 2 for conjugate-stable subalgebras,
+    simple Lie subdirect product lemma, and non-isomorphism of sp_{2g}). Eight compared theorems
+    (Theorems 2.2, 5.2, 7.2 core, 8.1 parts 1-3, Lemma 8.2 deduction, and the Section 8.1
+    cycle-exception locus) take explicit typed parameters that include cited external results,
+    unformalized geometric realizations, and intermediate steps proved in Sections 2.1-2.3, 3-5,
+    7.1, and 8.1-8.6 of the paper rather than in Lean. All proofs use only Lean's three standard
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    This is a partial formalization: geometric realizations, published external comparison theorems,
+    and intermediate steps proved in Sections 2.1-2.3, 3-5, 7.1, and 8.1-8.6 of the paper enter as
+    explicit typed theorem parameters rather than being proved in Lean (and never as custom axioms).
+    Takagi unitary-congruence diagonalization via compact sphere maximization and the Hermitian
+    spectral bound via finite-dimensional eigendecomposition are proved directly from Mathlib.
+    WHAT_TO_READ.md details every hypothesis.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "The proofs were checked with Lean's kernel, nanoda 0.4.32, and lake comparator."
+alignment:
+  namespace: MixedHodgeZP
+  statements:
+  - source: "Theorem 2.2 (Section 2): descent over k, computable optima listing, finiteness, and recursive degree bound given PGPrintedInputs."
+    lean: MixedHodgeZP.thm1_pg_descent_computable_and_degree_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.2 (Section 5): finiteness and uniform total-degree bound for e-optima given open-stratum finiteness and incidence-telescoping hypotheses."
+    lean: MixedHodgeZP.thm2_all_optima_finiteness_and_degree_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7 (Theorem 7.1): Siegel flag-orbit dimensions d(GSp_{2g}, F_ref) = 1, 3, 6, 10 for g = 1, 2, 3, 4."
+    lean: MixedHodgeZP.flagOrbitDim_gsp_values
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7 (Theorem 7.1): Takagi unitary-congruence diagonalization of complex symmetric matrices."
+    lean: MixedHodgeZP.exists_unitary_congruence_diagonal
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7 (Theorem 7.1): Hermitian Jordan triple hyperplane obstruction in Sym_g(C) for g >= 3."
+    lean: MixedHodgeZP.jordan_triple_no_hyperplane
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7 (Theorem 7.1): proper conjugate-stable Lie subalgebras of sp_{2g}(C) have codimension >= 2 in Sym_g(C) for g >= 3."
+    lean: MixedHodgeZP.sp_proper_hodge_subalgebra_codim_ge_two
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7 (Theorem 7.1): subdirect product theorem for pairwise non-isomorphic simple Lie algebras."
+    lean: MixedHodgeZP.subdirect_product_eq_top_of_simple_noniso
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7 (Theorem 7.1): symplectic Lie algebras sp_{2g_1}(C) and sp_{2g_2}(C) are non-isomorphic for g_1 != g_2."
+    lean: MixedHodgeZP.sp_noniso_of_ne
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 7.1 (Theorem 7.2): abstract topological density of the lifted Hodge locus given path lifting, submersive-locus, and G(Q)-density hypotheses."
+    lean: MixedHodgeZP.thm5_pure_analytic_dense
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 8.2 (Section 8.2): trace-rank and binomial deduction of the primitive-cube level-one inequality for g >= 3 given the operator A_op and Hodge-complement bound."
+    lean: MixedHodgeZP.lemma_8_1_cycle_level
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 8.1: exceptional locus of strict defect-drop points lies in a proper Zariski-closed subset given finiteness of e-optima."
+    lean: MixedHodgeZP.eq_cycle_exception_on_variety
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1, Part 1 (Section 8.3): linear independence of m transported Ceresa classes outside a proper Zariski-closed locus given CeresaFamilyInputs."
+    lean: MixedHodgeZP.thm6_part1_ceresa_independence
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1, Part 2 (Section 8.4): infinite Q-rank of Griff^2(A)_Q for every abelian threefold A given hHitEveryM."
+    lean: MixedHodgeZP.thm6_part2_abelian_threefold_griffiths
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1, Part 3 (Section 8.5): idempotency of Pi_E and infinite Q-rank of Pi_E Griff^3(E^5)_Q for every elliptic curve E given hRuddEveryM."
+    lean: MixedHodgeZP.thm6_part3_elliptic_sym5_griffiths
+    module: RegistryChallenge
+    status: proved

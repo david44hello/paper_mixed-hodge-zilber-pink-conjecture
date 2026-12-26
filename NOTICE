@@ -1,1 +1,7 @@
 Copyright (C) Dave Goel 2026--now.
+
+This repository includes a vendored subset (43 source files under `lean/TauCeti/`)
+of the Tau Ceti Lean 4 formalization library
+(https://github.com/TauCetiProject/TauCeti, commit
+040e460d13a512f97280ca701265d75f71114490), licensed under the Apache License 2.0
+with original copyright notices preserved in each file.
