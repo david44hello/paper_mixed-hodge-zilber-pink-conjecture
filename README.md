@@ -1,17 +1,10 @@
 # The Mixed Hodge Zilber-Pink Conjecture Proven, Disproving a Published Density Test
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-
-**Preprint (v3):**
-- **Zenodo v3 DOI:** `doi:10.5281/zenodo.25587541`
-- **Zenodo v2 DOI:** [https://doi.org/10.5281/zenodo.25450013](https://doi.org/10.5281/zenodo.25450013)
-- **Zenodo v1 DOI:** [https://doi.org/10.5281/zenodo.25445789](https://doi.org/10.5281/zenodo.25445789)
-- **Latest version DOI:** [https://doi.org/10.5281/zenodo.25445788](https://doi.org/10.5281/zenodo.25445788)
-- **MathPreprints:** [https://mathpreprints.org/POSZE.ZJPBV](https://mathpreprints.org/POSZE.ZJPBV)
-- **GitHub v3 tag:** [https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v3](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v3)
-- **GitHub v2 tag:** [https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2)
-- **GitHub v1 tag:** [https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v1](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v1)
-- **Timestamp proofs:** [https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/main/timestamps](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/main/timestamps)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v4` (2026-12-27)  
+**Permanent record:** https://mathpreprints.org/POSZE.ZJPBV  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25679703  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25445788
 
 ## Abstract
 
@@ -19,26 +12,28 @@ For every admissible graded-polarizable integral variation of mixed Hodge struct
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/v2/lean (checked with lake comparator and nanoda 0.4.32). 9 of 38 checked statements are proved unconditionally (8 direct Mathlib proofs covering the Section 1.2 irrational-parameter 2x2 matrix calculation, Proposition 3.2 punctual purity and centralizer cancellation, Theorem 7.1 general Hermitian Jordan triple-product hyperplane obstruction for g >= 3 and blowup table, Section 8 symmetric-fifth projector idempotence, and Lemma 8.2 binomial identity and eigenvalue trace-rank bound, plus 1 abstract nonemptiness witness across 14 clauses attesting formal interface consistency rather than geometric realization), and 29 (covering Section 1.2 and all 16 numbered theorems, lemmas, propositions, and corollaries) are proved from explicit hypothesis structures passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Comparison validity, ranking, candidate completeness and degree budgets, matched anchors, open pieces, blowup and local-incidence geometry, cycle and field identifications, and Rudd's cited nonvanishing at 23 remain explicit inputs including steps of this paper (Theorem 5.2 makes no computability claim), and the geometric and arithmetic proofs of the main theorems are not formalized as stated.
+Lean source link (when available): https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/tree/main/lean
 
 ## Contents
 
-- `paper/mixed_hodge_zilber_pink_conjecture_v3.pdf` — compiled preprint (v3, US Letter)
-- `paper/mixed_hodge_zilber_pink_conjecture_v3.tex` — standalone LaTeX source
-- `lean/` — Lean 4 formalization (38 mapped declarations at immutable tag `v2`)
-- `comparator/` — independent `lake comparator` challenge file and configuration
-- `timestamps/` — cryptographic timestamp proofs (RFC 3161 and OpenTimestamps)
+- `paper/mixed_hodge_zilber_pink_conjecture_v4.pdf`: the paper (v4, 24 pages).
+- `paper/mixed_hodge_zilber_pink_conjecture_v4.tex`: its LaTeX source.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## License and Rights
+Earlier versions remain available at their tags.
 
-The Lean 4 formalization (`lean/` and `comparator/`) is licensed under the Apache License 2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). All rights are reserved for the preprint PDF and LaTeX source (`paper/`).
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 04:24:11 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981394** (`2026-12-24 04:56:01 UTC`)
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/blob/main/timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/blob/main/timestamps/v3/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 04:24:11 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981394** (`2026-12-24 04:56:01 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
